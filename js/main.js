@@ -5,6 +5,20 @@
   const params = new URLSearchParams(location.search);
   const app = { host: false, code: null };
 
+  // Browsers keep old files for up to 10 minutes. If the server has a newer version, reload under a new address
+  // (new address = no old cache), keeping the room code.
+  (async function checkUpdate() {
+    try {
+      const txt = await (await fetch('js/config.js?check=' + Date.now(), { cache: 'no-store' })).text();
+      const m = txt.match(/SA\.VERSION = (\d+);/);
+      const latest = m ? Number(m[1]) : SA.VERSION;
+      if (latest > SA.VERSION && Number(params.get('u') || 0) < latest) {
+        params.set('u', latest);
+        location.replace(location.pathname + '?' + params.toString());
+      }
+    } catch (e) { /* offline: just play */ }
+  })();
+
   function show(screen) {
     ['start', 'lobby', 'game'].forEach((s) => $('screen-' + s).classList.toggle('hidden', s !== screen));
   }
@@ -54,7 +68,7 @@
     const seats = {}; // connId -> playerId
     let net;
     const broadcast = () => {
-      net.connIds().forEach((cid) => { if (seats[cid]) net.send(cid, { t: 'state', view: game.viewFor(seats[cid]) }); });
+      net.connIds().forEach((cid) => { if (seats[cid]) net.send(cid, { t: 'state', ver: SA.VERSION, view: game.viewFor(seats[cid]) }); });
       onView(game.viewFor('host'));
     };
     try {
@@ -129,7 +143,14 @@
       onOpen() { net.send({ t: 'join', name, token: token() }); },
       onMessage(msg) {
         if (!msg || typeof msg !== 'object') return;
-        if (msg.t === 'state') { $('start-msg').textContent = ''; onView(msg.view); }
+        if (msg.t === 'state') {
+          if (msg.ver !== SA.VERSION && !app.warned) {
+            app.warned = true;
+            alert('Du und der Gastgeber habt verschiedene Spielversionen. Bitte beide die Seite neu laden (Strg+F5) und einen neuen Raum erstellen.');
+          }
+          $('start-msg').textContent = '';
+          onView(msg.view);
+        }
         if (msg.t === 'reply' && pending[msg.rid]) {
           const p = pending[msg.rid];
           delete pending[msg.rid];

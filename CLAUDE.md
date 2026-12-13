@@ -82,7 +82,7 @@ mehr testen".
 
 ## F. Was hier über die globale Arbeitsweise hinaus gilt
 
-1. Nach jedem Schritt Git-Commit und Push.
+1. Nach jedem Schritt Git-Commit und Push. Vor jedem Push `python -I tools/bump_version.py` (sonst mischen Browser alte und neue Dateien, GitHub Pages speichert 10 Minuten zwischen).
 2. „Nichts auf Vorrat" (Rule of Three) gilt für Inhalte, nicht für Wirkungen (siehe A.3).
 3. In Orchestrator-Sitzungen: Haiku nur für Suchen, Lesen und Doku. Code geht an Sonnet. Kern-Rechner, Netz und
    Shader gehen nicht an Haiku.

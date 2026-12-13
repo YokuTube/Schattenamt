@@ -2,6 +2,7 @@
 // so the in-game settings menu can show it. The host's changes are kept in localStorage.
 window.SA = window.SA || {};
 (function (SA) {
+  SA.VERSION = 1; // raised by tools/bump_version.py
   SA.SETTINGS = [
     { group: 'Punkte', key: 'einkommen', name: 'Punkte für alle', info: 'Mit Punkten bezahlst du Intrigen und Karten. So viele bekommt jeder pro Sekunde.', unit: 'pro Sek.', min: 0, max: 5, step: 0.5, def: 1 },
     { group: 'Punkte', key: 'praesiEinkommen', name: 'Extra-Punkte Präsident', info: 'So viele Punkte bekommt der Präsident zusätzlich pro Sekunde.', unit: 'pro Sek.', min: 0, max: 10, step: 0.5, def: 0.5 },
