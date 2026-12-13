@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<title>Schattenamt</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Start -->
+  <section id="screen-start" class="screen">
+    <h1 class="title">Schattenamt</h1>
+    <p class="sub">Geheimdienste gegeneinander. Stürze den Präsidenten – und werde es selbst.</p>
+    <label class="field">Dein Agentenname
+      <input id="in-name" maxlength="16" autocomplete="nickname" placeholder="z. B. Agent Fuchs">
+    </label>
+    <div id="join-box" class="card">
+      <label class="field">Raum-Code
+        <input id="in-code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="z. B. K7QF">
+      </label>
+      <button id="btn-join" class="btn primary">Beitreten</button>
+    </div>
+    <div class="or">oder</div>
+    <button id="btn-host" class="btn">Neuen Raum erstellen</button>
+    <p id="start-msg" class="msg"></p>
+  </section>
+
+  <!-- Lobby -->
+  <section id="screen-lobby" class="screen hidden">
+    <h2>Raum <span id="lobby-code" class="code"></span></h2>
+    <div id="lobby-share" class="card">
+      <p>Schick deinen Mitspielern diesen Link:</p>
+      <div id="lobby-link" class="link"></div>
+      <div class="row">
+        <button id="btn-copy" class="btn small">Link kopieren</button>
+        <button id="btn-share" class="btn small">Teilen …</button>
+      </div>
+    </div>
+    <h3>Spieler</h3>
+    <ul id="lobby-players" class="plist"></ul>
+    <div id="lobby-host" class="hidden">
+      <button id="btn-start" class="btn primary big">Runde starten</button>
+      <button id="btn-settings-lobby" class="btn small">⚙ Einstellungen</button>
+      <p class="hint">Tipp: Lass dieses Fenster offen und im Vordergrund – dein Gerät rechnet das Spiel für alle.</p>
+    </div>
+    <p id="lobby-guest" class="hint hidden">Warte, bis der Gastgeber die Runde startet …</p>
+  </section>
+
+  <!-- Game -->
+  <section id="screen-game" class="screen hidden">
+    <header id="pres" class="pres">
+      <div class="pres-top">
+        <span class="crown">👑</span>
+        <span id="pres-name" class="pres-name"></span>
+        <span id="pres-you" class="tag hidden">DU</span>
+      </div>
+      <div class="bar"><div id="ruf-fill" class="bar-fill"></div><span id="ruf-text" class="bar-text"></span></div>
+    </header>
+    <div class="stats">
+      <div><span class="lbl">Einfluss</span><b id="st-einfluss">0</b></div>
+      <div><span class="lbl">Punkte</span><b id="st-punkte">0</b><small id="st-ziel"></small></div>
+      <div><span class="lbl">Karten</span><b id="st-karten">0</b></div>
+    </div>
+
+    <div id="tab-spiel" class="tab">
+      <button id="btn-main" class="btn primary big"></button>
+      <p id="faehrte-hint" class="hint hidden">🎭 Falsche Fährte gelegt: Deine nächste Intrige trägt einen fremden Namen.</p>
+      <h3>Laufende Intrigen</h3>
+      <div id="intrigues" class="intrigues"></div>
+      <p id="no-intrigues" class="hint">Gerade keine. Ruhe vor dem Sturm …</p>
+      <h3>Rangliste</h3>
+      <ol id="ranking" class="plist"></ol>
+      <h3>Protokoll</h3>
+      <ul id="log" class="log"></ul>
+    </div>
+
+    <div id="tab-karten" class="tab hidden">
+      <h3>Deine Karten</h3>
+      <div id="hand" class="cards"></div>
+      <p id="hand-empty" class="hint">Du hast keine Karten. Kauf welche im Laden.</p>
+      <div id="choose" class="card hidden"></div>
+      <h3>Laden</h3>
+      <div id="shop" class="cards"></div>
+    </div>
+
+    <div id="tab-chat" class="tab hidden">
+      <ul id="chat" class="chat"></ul>
+      <div class="chat-input">
+        <select id="chat-to"></select>
+        <input id="chat-text" maxlength="200" placeholder="Nachricht …" autocomplete="off">
+        <button id="btn-send" class="btn small">Senden</button>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button data-tab="spiel" class="active">Spiel</button>
+      <button data-tab="karten">Karten</button>
+      <button data-tab="chat">Chat <span id="chat-badge" class="badge hidden"></span></button>
+      <button id="btn-settings-game" class="hidden">⚙</button>
+    </nav>
+  </section>
+</main>
+
+<!-- Settings (host only) -->
+<div id="settings" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Einstellungen</h2>
+      <button id="btn-settings-close" class="btn small">Fertig</button>
+    </div>
+    <p class="hint">Gilt sofort für alle. Wird auf diesem Gerät gespeichert.</p>
+    <div id="settings-list"></div>
+    <button id="btn-settings-reset" class="btn small">Alles zurücksetzen</button>
+  </div>
+</div>
+
+<div id="banner" class="banner hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/net.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

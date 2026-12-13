@@ -1,0 +1,43 @@
+# Konzept: Schattenamt (Arbeitstitel)
+
+Stand: 2026-12-13 · Phase: Prototyp (der Nutzer nennt es „minimaler Vertical Slice")
+
+Vorbild: das Twitch-Spiel „YoKing" aus Streamer.bot (ein König, alle greifen ihn an, wer ihn stürzt, wird König).
+Hier: eigenständiges Browser-Spiel, ohne Twitch-Chat, ohne Anmeldung, auch auf dem Handy.
+
+## 1. Der Kern in drei Saetzen
+Geheimdienste spielen gegeneinander; jeder spielt für sich, Bündnisse sind erlaubt.
+Einer ist Präsident: Sein Lebensbalken ist sein Ruf, und wer ihn auf 0 bringt, wird selbst Präsident.
+Wer Präsident ist, bekommt mehr Punkte; Spaß entsteht durch Unvorhersagbarkeit, Täuschung und verschachtelte Intrigen.
+
+## 2. Gefuehl und Stimmung
+Kalter Krieg, Akten, Lecks, Misstrauen. „War er das wirklich?"
+
+## 3. Was feststeht (aus den Notizen vom 13.12.2026)
+- **Präsident:** hat Ruf (Lebensbalken), bekommt mehr Punkte, je länger er im Amt ist.
+- **Alle Spieler** bekommen Punkte; der Präsident mehr.
+- **Ruf sinkt** durch Enthüllungen, Intrigen, geleakte Dokumente.
+- **Angriffe** auf den Präsidenten können **unterstützt** und **abgewehrt** werden.
+- **Karten kaufen**, die Fähigkeiten geben, z. B.:
+  - etwas Schlechtes tun, und es sieht aus, als wäre es ein anderer Spieler gewesen (Schuld unterschieben)
+  - etwas umkehren oder aufheben (negieren)
+  - Leute erpressen (Dokumente leaken)
+- **Chat:** gemeinsamer Chat und privater Chat.
+- **Jeder für sich,** Verbünden ist möglich (über den privaten Chat).
+
+## 4. Was noch offen ist
+- Spielname.
+- Wie endet eine Runde? (Prototyp: wer zuerst die Ziel-Punktzahl hat.)
+- Wer wird Präsident, wenn mehrere eine Intrige gemeinsam tragen? (Prototyp: wer sie gestartet hat.)
+- Bekommen auch normale Spieler Ruf / können sie angegriffen werden? (Prototyp: nur Einfluss stehlen per Erpressung.)
+- „Motivation Chef sein?" – reicht Punkte-Vorsprung als Anreiz, oder braucht der Präsident eigene Macht (z. B. Gesetze)?
+
+## 5. Bau-Reihenfolge in Schichten
+1. Raum per Link, Präsident mit Ruf, Intrige starten / unterstützen / vertuschen, Punkte, Chat. (jetzt)
+2. Karten: Falsche Fährte, Gegenspionage, Erpressung. (jetzt)
+3. Danach je nach Spieltest: mehr Karten, Rundenende, Animationen (PixiJS wie Unspoken Watch, falls nötig).
+
+## 6. Welche Momente muss der Prototyp erzeugen?
+- „Eine Intrige läuft gegen mich – vertusche ich oder lasse ich sie durch?"
+- „Unterstütze ich die Intrige des anderen, obwohl dann ER Präsident wird?"
+- „Im Protokoll steht, Max war's – aber war er es wirklich?"

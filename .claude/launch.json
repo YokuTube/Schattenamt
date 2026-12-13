@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "schattenamt",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8731", "--directory", "C:/Users/User/Documents/Claude Projekte/Schattenamt"],
+      "port": 8731
+    }
+  ]
+}
