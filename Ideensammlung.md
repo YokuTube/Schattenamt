@@ -1,0 +1,132 @@
+# Ideensammlung Schattenamt (Arbeitstitel)
+
+Hier wird **alles gesammelt**, was zum Spiel gedacht wurde – auch Verworfenes und Halbfertiges. Nichts wird gelöscht,
+nur ergänzt oder als „verworfen, weil …" markiert. Was entschieden ist, steht zusätzlich in `docs/KONZEPT.md`.
+
+Stand: 13.12.2026
+
+---
+
+## 1. Ursprüngliche Notizen (13.12.2026, wörtlich)
+
+> Geheimdienste die gegeneinander spielen · motivation chef sein? · leute erpressen (Dokumente leaken) ·
+> handlungen verschleiern dass andere es gemacht haben · verschleierungskarten · Präsident (bekommt mehr punkte) ·
+> Präsident kann gestürzt werden, angriff kann gestützt und verteidigt werden · jeder spielt für sich (verbünden ist
+> möglich) · man kann so tun als wäre man was gewesen oder leute etwas unterschieben · geteilter chat aber auch chat
+> für privat · spaß entsteht vor allem durch Unvorhersagbarkeit, verschachtelungen · es gibt „karten" die man kaufen
+> kann, die „fähigkeiten" geben, z. B. man macht etwas negatives und es sieht so aus als wäre das ein anderer spieler
+> gewesen, oder man kehrt etwas um, negiert es · Präsident hat lebensbalken, das übergeordnete ziel der spieler ist
+> Präsident zu sein, je länger man Präsident ist desto mehr punkte generiert man · jeder spieler generiert punkte ·
+> Lebensbalken ist reputation und reputation sinkt durch Enthüllungen, Intrigen usw.
+
+## 2. Wünsche und Rückmeldungen aus dem Testen (13.12.2026)
+
+- Ohne Anmeldung, im Browser, auch auf dem Handy, minimalistisch mit Knöpfen.
+- Am PC alles auf einem Bildschirm.
+- Das Protokoll zeigt nur, was öffentlich passiert (wie der Twitch-Chat), nichts Geheimes.
+- „Punkte" und „Einfluss" (zwei Währungen) waren unverständlich.
+- „Gewinnen" passte zuerst nicht (YoKing hat kein Ende) – später: für Tests braucht es doch einen klareren Ablauf.
+- Zu zweit war der Präsident kaum zu stürzen.
+- Es soll sich mehr wie YoKing anfühlen: **einer löst etwas aus, die anderen entscheiden mitzumachen oder nicht**,
+  Wartezeiten (Cooldowns), ein **Nebenbei-Spiel**, viel **Geschichten, die von selbst entstehen**.
+- Man soll **sehen, wer mitmacht** (mit Namen).
+- **Gefällt:** Man sieht manchmal, **WER** miteinander schreibt, aber nicht **WAS**.
+- **Problem:** Die Ideen zum Präsidentsein motivieren noch nicht. Es fehlt ein **Spielablauf (Loop), der funktioniert**.
+- **Richtung:** Es soll ein **Social-Deduction-Spiel** werden (herausfinden, wer lügt).
+
+## 3. Vorbild YoKing (Twitch, Streamer.bot)
+
+Skripte: `G:\Meine Ablage\Stream\tools\StreamerBot\YoKing-Neu\cs`
+
+- Läuft **dauerhaft** ohne klares Ende. Jeder bekommt Coins, der König besondere Coins (1 pro 5 Min. auf dem Thron).
+- `!fight`: König angreifen, zufälliger Schaden; wer ihn auf 0 bringt, wird König.
+- Nur der König: `!trank` (heilen), `!garde` (halber Schaden), `!verhaften` (Knast 15 Min., Freikauf per Kaution),
+  `!quest` (Chat tritt in 60 s bei, Beute für alle), `!aufladen`/`!jc`/`!fire` (Chat lädt einen Jumpscare auf,
+  König löst aus), `!abdanken`.
+- Nach 90 Min. stürzt der Bot den König.
+- Der **Anreiz, König zu sein**, waren im Stream die Jumpscares. Ohne Stream fehlt der.
+- Schwäche: Der König kann wochenlang „rumdümpeln".
+
+### Übersetzung ins Agenten-Setting (so gebaut, Stand Version 3)
+| YoKing | Schattenamt |
+|---|---|
+| `!fight` | Verschwörung: 60 s mitmachen oder Präsidenten warnen |
+| `!trank` | Pressekonferenz |
+| `!garde` | Personenschutz |
+| `!verhaften` / Kaution | Verhör anordnen / Anwalt |
+| `!quest` | Staatsmission |
+| `!aufladen`/`!jc`/`!fire` | Rede an die Nation (Applaus, dann halten) |
+| `!abdanken` | Zurücktreten |
+| Bot nach 90 Min. | Ausländischer Geheimdienst nach 20 Min. |
+
+## 4. Was schon gebaut und wieder herausgenommen wurde (liegt in Git)
+
+- **Intrigen** mit Countdown, unterstützen, vertuschen, Dementi (erste Fassung).
+- **Karten** zum Kaufen: *Falsche Fährte* (Intrige zeigt auf einen anderen Spieler), *Gegenspionage* (laufende
+  Intrige anonym aufheben), *Erpressung* (Geld abnehmen, beim Präsidenten auch Ruf).
+- **Dokumente leaken:** sofort Schaden, nicht abwehrbar.
+- **Punkte pro Sekunde** für alle, Sieg bei Ziel-Punktzahl.
+- Wiederherstellbar: Git-Commit `d0f4786` (Stand vor dem YoKing-Umbau).
+
+## 5. Ideen: Warum will man Präsident sein?
+
+1. **Erlasse:** Der Präsident setzt für ein paar Minuten eine Regel (Ausnahmezustand: Verschwörungen brauchen
+   2 Mitmacher; Steuer auf Missionsbeute; Amnestie für alle Verhörten).
+2. **Geheimakten:** Nur der Präsident sieht z. B., wer wem privat schreibt (nicht was).
+3. **Troll-Macht** (Ersatz für Jumpscares): Decknamen verordnen („Agent Wackelpudding"), Zensur (1 Min. kein
+   öffentlicher Chat), Propaganda-Plakat auf allen Bildschirmen.
+4. **Ruhm:** Titel, Ehrentafel („Überlebte 5 Verschwörungen").
+5. Rückmeldung: „motiviert noch nicht" → eher über ein **Spielziel** lösen (siehe 6).
+
+## 6. Richtungen für den Spielablauf (Loop)
+
+**A) Amtszeit-Rennen:** Wer zuerst insgesamt X Minuten Präsident war, gewinnt. Einfach, aber kein Social Deduction.
+
+**B) Gemeinsames Ziel + geheimer Maulwurf:** Die Nation muss in 15 Min. z. B. 5 Staatsmissionen schaffen
+(Fortschrittsbalken). Einer ist heimlich Maulwurf und gewinnt, wenn es nicht klappt. Bei Missionen hat nur er einen
+geheimen „Sabotieren"-Knopf; im Protokoll steht nur „1 Sabotage!", nicht von wem.
+- Verschwörung = „Der Präsident ist der Maulwurf, weg mit ihm."
+- Warnen = „Ich halte ihn für sauber" (man legt sich öffentlich fest).
+- Verhör = der Präsident bekommt einen privaten Hinweis, der nicht immer stimmt.
+- Zusätzlich persönliche Wertung (Amtszeit), damit auch Ehrliche an die Macht wollen.
+
+**C) Jeder wählt seine Seite selbst:** Keine zugewiesene Rolle; ein fremder Dienst bietet jedem heimlich Geld an.
+Wer annimmt, gewinnt persönlich, wenn die Nation scheitert. Spannend (vielleicht mehrere Verräter, vielleicht
+keiner), aber schwer auszubalancieren.
+
+**Offene Frage:** heimlich zuweisen (B) oder jedem selbst überlassen (C)? Wenn selbst überlassen: welcher Anreiz,
+gegen das Ziel zu arbeiten?
+
+**Hinweis Spielerzahl:** Versteckte Rollen funktionieren zu zweit nicht (wer nicht Maulwurf ist, weiß, wer es ist).
+Gut ab etwa 4–5 Spielern. Für Tests zu zweit ginge ein Modus mit offenen Rollen.
+
+## 7. Vergleichsspiele (nur als Anregung, nicht nachbauen)
+
+- **Among Us:** gemeinsame Aufgaben, heimliche Saboteure, Abstimmungen.
+- **„Bürospiel mit Slackern"** (vom Nutzer genannt, Name noch klären): übergeordnetes Ziel, einige arbeiten dagegen.
+- **Untrusted** (playuntrusted.com): Social Deduction mit Hacker-Thema, 10–16 Spieler.
+  - Zwei Teams mit geheimen Rollen: Hacker-Mehrheit will gemeinsam einen Zielrechner hacken; kleine
+    Agenten-Minderheit kennt sich gegenseitig und sabotiert heimlich.
+  - Tag/Nacht: je Phase eine Aktion (tags hacken, nachts andere ausspionieren), jede Phase Abstimmung zum Rauswerfen.
+  - Nach jeder Phase Zusammenfassung, teils öffentlich, teils privat. **Wer wen getroffen hat, weiß man.**
+    Rechner haben Protokolle, wer eingeloggt war; Agenten können sie fälschen.
+  - **Anführer der Hacker** ist die Schlüsselrolle; vertraut er dem Falschen, gewinnen die Agenten.
+  - Agenten-Anführer kann bis zu zwei Spieler **umdrehen** (Deal).
+  - 27 Rollen, über 100 Fähigkeiten – für uns viel zu groß.
+  - **Was zu uns passt:** gemeinsames Ziel mit Zeitdruck; Präsident als Schlüsselfigur (ehrlich = wichtigster Mann,
+    Maulwurf = Katastrophe → echter Grund für Verschwörungen); „wer mit wem, aber nicht was"; Umdrehen (= Richtung C).
+  - **Was bei uns anders sein müsste:** 4–8 statt 10–16 Spieler, eine einfache Verräter-Rolle; leichter und nebenbei
+    (z. B. Phasen von ~2 Min. mit je einer Entscheidung, Protokoll zeigt automatisch, wer wo dabei war).
+
+## 8. Offene Fragen
+
+- Wie viele Spieler realistisch? (4–6 oder 10+?)
+- Heimliche Rollen zuweisen oder Seite selbst wählen?
+- Gibt es ein Rundenende / Gewinnen? Wie lang ist eine Runde?
+- Echtzeit-Nebenbei (wie YoKing) oder kurze Phasen (wie Untrusted)?
+- Wie kommt das Hinterhältige rein (Schuld unterschieben, negieren, erpressen)?
+- Spielname.
+
+## 9. Neue Ideen (hier weiter sammeln)
+
+-

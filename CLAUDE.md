@@ -22,6 +22,7 @@ Feinschliff. Schlag einen Wechsel vor, wenn er sinnvoll ist; wechsle nicht selbs
   ganze Projekt zu durchsuchen kostet unnötig Kontingent.
 - Vor jedem Code liest du `docs/ARCHITEKTUR.md`.
 - Die Idee steht in `docs/KONZEPT.md`, Entscheidungen stehen in `docs/ENTSCHEIDUNGEN.md`.
+- Alle Ideen, auch halbe und verworfene, sammelst du in `Ideensammlung.md` (nur ergänzen, nichts löschen). Wunsch des Nutzers.
 - Die Doku pflegst du im selben Commit wie die Änderung:
   - Datei oder Ordner neu, umbenannt oder gelöscht → `UEBERSICHT.md`
   - neuer zentraler Rechner → `ARCHITEKTUR.md`
