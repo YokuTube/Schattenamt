@@ -40,7 +40,7 @@ window.SA = window.SA || {};
       let n = clean(name, 16) || 'Agent';
       const taken = () => Object.values(this.players).some((p) => p.name.toLowerCase() === n.toLowerCase());
       for (let i = 2; taken(); i++) n = (clean(name, 13) || 'Agent') + ' ' + i;
-      const p = { id, name: n, einfluss: this.cfg.startEinfluss, punkte: 0, hand: [], faehrte: false, online: true, lastChat: 0 };
+      const p = { id, name: n, einfluss: this.cfg.startEinfluss, amt: 0, hand: [], faehrte: false, online: true, lastChat: 0 };
       this.players[id] = p;
       this.order.push(id);
       this.say(`${n} ist dem Spiel beigetreten.`);
@@ -53,7 +53,7 @@ window.SA = window.SA || {};
     say(text) { this.log.push({ t: this.t, text }); if (this.log.length > 60) this.log.shift(); }
     emit(ev) { ev.seq = ++this.seq; this.events.push(ev); if (this.events.length > 40) this.events.shift(); }
     pay(p, cost) {
-      if (p.einfluss + 1e-9 < cost) throw new Error(`Zu wenig Einfluss (du brauchst ${cost}).`);
+      if (p.einfluss + 1e-9 < cost) throw new Error(`Zu wenig Punkte (du brauchst ${cost}).`);
       p.einfluss -= cost;
     }
     coverCost(intr) { return this.cfg.vertuschenKosten + this.cfg.vertuschenProHelfer * intr.helpers.length; }
@@ -71,7 +71,7 @@ window.SA = window.SA || {};
       this.t = 0;
       this.winner = null;
       this.intrigues = [];
-      this.order.forEach((id) => { const p = this.players[id]; p.einfluss = this.cfg.startEinfluss; p.punkte = 0; p.hand = []; p.faehrte = false; });
+      this.order.forEach((id) => { const p = this.players[id]; p.einfluss = this.cfg.startEinfluss; p.amt = 0; p.hand = []; p.faehrte = false; });
       this.presidentId = this.order[Math.floor(this.rand() * this.order.length)];
       this.ruf = this.cfg.rufMax;
       this.say(`Die Runde beginnt. ${this.name(this.presidentId)} ist Präsident.`);
@@ -87,38 +87,30 @@ window.SA = window.SA || {};
         const p = this.players[id];
         const isP = id === this.presidentId;
         p.einfluss += c.einkommen + (isP ? c.praesiEinkommen : 0);
-        p.punkte += c.punkteProSek + (isP ? c.praesiPunkte : 0);
+        if (isP) p.amt += 1; // seconds in office (ranking)
       });
       // intrigues that strike now, oldest first
       const due = this.intrigues.filter((i) => i.endsAt <= this.t);
       this.intrigues = this.intrigues.filter((i) => i.endsAt > this.t);
       due.forEach((i) => this.strike(i));
-      const best = this.order.map((id) => this.players[id]).sort((a, b) => b.punkte - a.punkte)[0];
-      if (best && best.punkte >= c.zielPunkte) {
-        this.winner = best.id;
-        this.intrigues = [];
-        this.say(`${best.name} gewinnt die Runde mit ${Math.floor(best.punkte)} Punkten!`);
-        this.emit({ kind: 'winner', id: best.id });
-      }
     }
 
     strike(intr) {
       if (intr.target !== this.presidentId) { // president changed meanwhile: intrigue fizzles
-        this.say(`Eine Intrige gegen ${this.name(intr.target)} läuft ins Leere – er ist nicht mehr Präsident.`);
+        this.say('Eine Intrige läuft ins Leere – ihr Ziel ist nicht mehr Präsident.');
         return;
       }
       const dmg = this.damage(intr);
       this.ruf -= dmg;
       this.emit({ kind: 'ruf', amount: -dmg });
-      this.say(`Die Intrige von ${this.name(intr.shownBy)} schlägt zu: −${dmg} Ruf für ${this.name(this.presidentId)}.`);
+      this.say(`Eine Intrige schlägt zu: −${dmg} Ruf für ${this.name(this.presidentId)}.`);
       if (this.ruf <= 0) {
         const old = this.presidentId;
         const real = this.players[intr.by] ? intr.by : null;
         this.presidentId = real || old;
         this.ruf = this.cfg.rufMax;
         if (real && real !== old) {
-          const masked = intr.shownBy === intr.by ? '' : intr.shownBy ? ` (Es war gar nicht ${this.name(intr.shownBy)}!)` : ' Er steckte hinter der anonymen Intrige!';
-          this.say(`${this.name(old)} ist gestürzt! ${this.name(real)} ist neuer Präsident.${masked}`);
+          this.say(`${this.name(old)} ist gestürzt! ${this.name(real)} ist neuer Präsident.`);
           this.emit({ kind: 'newPresident', id: real, old });
         }
       }
@@ -138,7 +130,7 @@ window.SA = window.SA || {};
       if (type === 'intrigue') {
         if (isP) throw new Error('Der Präsident intrigiert nicht gegen sich selbst.');
         this.pay(p, c.intrigeKosten);
-        let shown = pid;
+        let shown = null; // intrigues are anonymous; a false trail points at someone else
         if (p.faehrte) {
           const others = this.order.filter((id) => id !== pid && id !== this.presidentId);
           shown = others.length ? others[Math.floor(this.rand() * others.length)] : null; // nobody to frame: anonymous
@@ -146,7 +138,7 @@ window.SA = window.SA || {};
         }
         const intr = { id: this.nextId++, by: pid, shownBy: shown, target: this.presidentId, helpers: [], endsAt: this.t + c.intrigeDauer, dauer: c.intrigeDauer };
         this.intrigues.push(intr);
-        this.say(`${this.name(shown)} startet eine Intrige gegen ${this.name(this.presidentId)}!`);
+        this.say(shown ? `Spuren deuten auf ${this.name(shown)}: Eine Intrige gegen ${this.name(this.presidentId)} läuft!` : `Eine anonyme Intrige gegen ${this.name(this.presidentId)} läuft!`);
         this.emit({ kind: 'intrigue', id: intr.id });
         return;
       }
@@ -157,7 +149,7 @@ window.SA = window.SA || {};
         if (intr.helpers.includes(pid)) throw new Error('Du unterstützt diese Intrige schon.');
         this.pay(p, c.helfenKosten);
         intr.helpers.push(pid);
-        this.say(`${p.name} unterstützt die Intrige von ${this.name(intr.shownBy)}.`);
+        this.say(`Jemand unterstützt eine Intrige gegen ${this.name(this.presidentId)} (jetzt −${this.damage(intr)} Ruf).`);
         this.emit({ kind: 'help', id: intr.id });
         return;
       }
@@ -166,7 +158,7 @@ window.SA = window.SA || {};
         const intr = this.findIntrigue(cmd.id);
         this.pay(p, this.coverCost(intr));
         this.intrigues = this.intrigues.filter((x) => x !== intr);
-        this.say(`${p.name} vertuscht die Intrige von ${this.name(intr.shownBy)}.`);
+        this.say(`${p.name} vertuscht eine Intrige.`);
         this.emit({ kind: 'cover', id: intr.id });
         return;
       }
@@ -223,11 +215,11 @@ window.SA = window.SA || {};
         winner: this.winner,
         players: this.order.map((id) => {
           const p = this.players[id];
-          return { id, name: p.name, punkte: Math.floor(p.punkte), einfluss: Math.floor(p.einfluss), cards: p.hand.length, online: p.online };
+          return { id, name: p.name, amt: p.amt, online: p.online }; // influence and cards stay secret
         }),
         me: me ? { einfluss: me.einfluss, hand: me.hand, faehrte: me.faehrte } : null,
         intrigues: this.intrigues.map((i) => ({
-          id: i.id, shownBy: i.shownBy, mine: i.by === pid, helpers: i.helpers.slice(), left: i.endsAt - this.t, dauer: i.dauer,
+          id: i.id, shownBy: i.shownBy, mine: i.by === pid, helpers: i.helpers.length, helped: i.helpers.includes(pid), left: i.endsAt - this.t, dauer: i.dauer,
           damage: this.damage(i), coverCost: this.coverCost(i),
         })),
         log: this.log.slice(-25),
@@ -242,12 +234,12 @@ window.SA = window.SA || {};
     faehrte(g, p) {
       if (p.faehrte) throw new Error('Die Falsche Fährte ist schon gelegt.');
       p.faehrte = true;
-      return { private: 'Fährte gelegt: Deine nächste Intrige trägt einen fremden Namen.' };
+      return { private: 'Fährte gelegt: Deine nächste Intrige zeigt auf einen anderen Spieler.' };
     },
     spionage(g, p, cmd) {
       const intr = g.findIntrigue(cmd.id);
       g.intrigues = g.intrigues.filter((x) => x !== intr);
-      g.say(`Gegenspionage! Die Intrige von ${g.name(intr.shownBy)} ist aufgeflogen. Wer dahintersteckt, bleibt geheim.`);
+      g.say('Gegenspionage! Eine Intrige ist aufgeflogen.');
       g.emit({ kind: 'cover', id: intr.id });
       return { private: 'Du hast die Intrige auffliegen lassen.' };
     },
@@ -262,9 +254,9 @@ window.SA = window.SA || {};
         const dmg = Math.min(g.cfg.erpressungRuf, g.ruf - 1);
         if (dmg > 0) { g.ruf -= dmg; g.emit({ kind: 'ruf', amount: -dmg }); extra = ` Dokumente geleakt: −${dmg} Ruf.`; }
       }
-      g.say(`Jemand erpresst ${v.name} und kassiert ${amount} Einfluss.${extra}`);
+      g.say(`Jemand erpresst ${v.name} und kassiert ${amount} Punkte.${extra}`);
       g.emit({ kind: 'blackmail', target: v.id, amount });
-      return { private: `Du erpresst ${v.name}: +${amount} Einfluss.` };
+      return { private: `Du erpresst ${v.name}: +${amount} Punkte.` };
     },
   };
 

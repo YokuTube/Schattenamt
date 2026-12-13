@@ -23,11 +23,16 @@ Kalter Krieg, Akten, Lecks, Misstrauen. „War er das wirklich?"
   - etwas umkehren oder aufheben (negieren)
   - Leute erpressen (Dokumente leaken)
 - **Chat:** gemeinsamer Chat und privater Chat.
+- **Eine Währung: Punkte.** Jeder bekommt Punkte pro Sekunde, der Präsident mehr; damit bezahlt man Intrigen und
+  Karten. (13.12.2026: zwei Währungen „Punkte" und „Einfluss" waren unverständlich.)
+- **Kein Gewinnen.** Das Spiel läuft endlos wie YoKing; die Rangliste zeigt, wer insgesamt am längsten Präsident war.
+- **Protokoll = was öffentlich passiert** (wie der Twitch-Chat bei YoKing). Nichts Geheimes: Intrigen und
+  Unterstützer sind anonym, Punkte und Karten der anderen sieht man nicht. Die Falsche Fährte legt eine Spur auf
+  einen anderen Spieler.
 - **Jeder für sich,** Verbünden ist möglich (über den privaten Chat).
 
 ## 4. Was noch offen ist
 - Spielname.
-- Wie endet eine Runde? (Prototyp: wer zuerst die Ziel-Punktzahl hat.)
 - Wer wird Präsident, wenn mehrere eine Intrige gemeinsam tragen? (Prototyp: wer sie gestartet hat.)
 - Bekommen auch normale Spieler Ruf / können sie angegriffen werden? (Prototyp: nur Einfluss stehlen per Erpressung.)
 - „Motivation Chef sein?" – reicht Punkte-Vorsprung als Anreiz, oder braucht der Präsident eigene Macht (z. B. Gesetze)?

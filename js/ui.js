@@ -14,7 +14,11 @@ window.SA = window.SA || {};
     return e;
   }
   SA.el = el;
+  SA.mmss = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
+  const wide = () => window.matchMedia('(min-width: 900px)').matches; // PC: all columns visible
+  const chatVisible = () => wide() || ui.tab === 'chat';
+  function chatToEnd() { const c = $('chat'); if (wide()) c.scrollTop = c.scrollHeight; else window.scrollTo(0, document.body.scrollHeight); }
   const ui = SA.ui = {
     view: null, send: null, sigs: {}, intrEls: {}, lastEvent: 0, chatSeen: 0, tab: 'spiel', choose: null, prevNums: {},
   };
@@ -78,8 +82,8 @@ window.SA = window.SA || {};
     $('ruf-text').textContent = `Ruf ${Math.max(0, Math.round(v.ruf))} / ${c.rufMax}`;
 
     // numbers
-    const meP = v.players.find((p) => p.id === v.you) || { punkte: 0 };
-    const nums = { einfluss: Math.floor(me.einfluss), punkte: meP.punkte, karten: me.hand.length };
+    const meP = v.players.find((p) => p.id === v.you) || { amt: 0 };
+    const nums = { einfluss: Math.floor(me.einfluss), punkte: SA.mmss(meP.amt), karten: me.hand.length };
     for (const k in nums) {
       const node = $('st-' + k);
       if (node.textContent !== String(nums[k])) {
@@ -88,7 +92,6 @@ window.SA = window.SA || {};
       }
       ui.prevNums[k] = nums[k];
     }
-    $('st-ziel').textContent = ' / ' + c.zielPunkte;
 
     // main button
     const mb = $('btn-main');
@@ -96,11 +99,11 @@ window.SA = window.SA || {};
       mb.textContent = `🏆 ${nameOf(v, v.winner)} hat gewonnen`;
       mb.disabled = true;
     } else if (isP) {
-      mb.textContent = `Dementi: +${c.dementiHeilung} Ruf · ${c.dementiKosten} Einfluss`;
+      mb.textContent = `Dementi: +${c.dementiHeilung} Ruf · ${c.dementiKosten} Punkte`;
       mb.disabled = me.einfluss < c.dementiKosten || v.ruf >= c.rufMax;
       mb.onclick = () => act({ t: 'dementi' });
     } else {
-      mb.textContent = `Intrige starten · ${c.intrigeKosten} Einfluss`;
+      mb.textContent = `Intrige starten · ${c.intrigeKosten} Punkte`;
       mb.disabled = me.einfluss < c.intrigeKosten;
       mb.onclick = () => act({ t: 'intrigue' });
     }
@@ -133,8 +136,8 @@ window.SA = window.SA || {};
         box.prepend(node);
         if (isP) buzz([80, 60, 80]);
       }
-      const canHelp = !isP && !i.mine && !i.helpers.includes(v.you);
-      const data = [i.shownBy, i.mine, i.helpers, i.damage, i.coverCost, isP, canHelp, !!spy,
+      const canHelp = !isP && !i.mine && !i.helped;
+      const data = [i.shownBy, i.mine, i.helpers, i.helped, i.damage, i.coverCost, isP, canHelp, !!spy,
         v.me.einfluss >= v.cfg.helfenKosten, v.me.einfluss >= i.coverCost];
       const sig = JSON.stringify(data);
       if (node.dataset.sig !== sig) {
@@ -146,10 +149,10 @@ window.SA = window.SA || {};
         if (spy && v.cfg.kartenAn) buttons.push(el('button', { class: 'btn small', onclick: () => act({ t: 'play', uid: spy.uid, id: i.id }) }, 'Gegenspionage'));
         node.replaceChildren(
           el('div', { class: 'intr-head' },
-            el('span', null, (i.mine ? 'Deine Intrige' : 'Intrige von ' + nameOf(v, i.shownBy)) + (i.mine && i.shownBy !== v.you ? ` (getarnt als ${nameOf(v, i.shownBy)})` : '')),
+            el('span', null, i.mine ? 'Deine Intrige' + (i.shownBy ? ` (Spur zu ${nameOf(v, i.shownBy)})` : '') : i.shownBy ? `Intrige – Spur zu ${nameOf(v, i.shownBy)}` : 'Anonyme Intrige'),
             el('span', { class: 'intr-dmg' }, `−${i.damage} Ruf`)),
           el('div', { class: 'timer' }, el('div')),
-          el('div', { class: 'intr-helpers' }, el('span', { class: 'left' }), i.helpers.length ? ' · Unterstützt von ' + i.helpers.map((h) => nameOf(v, h)).join(', ') : ''),
+          el('div', { class: 'intr-helpers' }, el('span', { class: 'left' }), i.helpers ? ` · ${i.helpers} Unterstützer` + (i.helped ? ' (auch du)' : '') : ''),
           ...(buttons.length ? [el('div', { class: 'row' }, buttons)] : []),
         );
       }
@@ -160,10 +163,10 @@ window.SA = window.SA || {};
   }
 
   function renderRanking(v) {
-    const list = v.players.slice().sort((a, b) => b.punkte - a.punkte);
+    const list = v.players.slice().sort((a, b) => b.amt - a.amt);
     $('ranking').replaceChildren(...list.map((p) => el('li', { class: (p.id === v.you ? 'me ' : '') + (p.online ? '' : 'off') },
       el('span', { class: 'who' }, (p.id === v.presidentId ? '👑 ' : '') + p.name + (p.online ? '' : ' (weg)')),
-      el('span', null, `${p.punkte} P · ${p.cards} 🂠`))));
+      el('span', null, `${SA.mmss(p.amt)} Amtszeit`))));
   }
 
   function renderLog(v) {
@@ -193,7 +196,7 @@ window.SA = window.SA || {};
       $('shop').replaceChildren(...(shop.length ? shop.map((k) => {
         const card = SA.CARDS[k], price = c[card.cost];
         return el('div', { class: 'kcard' }, el('b', null, card.name), el('p', null, card.text),
-          el('button', { class: 'btn small gold', disabled: ein < price || me.hand.length >= c.handMax, onclick: () => act({ t: 'buy', card: k }) }, `Kaufen · ${price} Einfluss`));
+          el('button', { class: 'btn small gold', disabled: ein < price || me.hand.length >= c.handMax, onclick: () => act({ t: 'buy', card: k }) }, `Kaufen · ${price} Punkte`));
       }) : [el('p', { class: 'hint' }, 'Der Laden ist geschlossen (Karten ausgeschaltet).')]));
     });
   }
@@ -205,9 +208,9 @@ window.SA = window.SA || {};
     const done = (cmd) => { ui.choose = null; drawChoose(); act(cmd); };
     let opts;
     if (ch.kind === 'player') {
-      opts = v.players.filter((p) => p.id !== v.you).map((p) => el('button', { class: 'btn small', onclick: () => done({ t: 'play', uid: ch.uid, target: p.id }) }, `${p.id === v.presidentId ? '👑 ' : ''}${p.name} (${p.einfluss} Einfluss)`));
+      opts = v.players.filter((p) => p.id !== v.you).map((p) => el('button', { class: 'btn small', onclick: () => done({ t: 'play', uid: ch.uid, target: p.id }) }, `${p.id === v.presidentId ? '👑 ' : ''}${p.name}`));
     } else {
-      opts = v.intrigues.map((i) => el('button', { class: 'btn small', onclick: () => done({ t: 'play', uid: ch.uid, id: i.id }) }, `Intrige von ${nameOf(v, i.shownBy)} (−${i.damage} Ruf)`));
+      opts = v.intrigues.map((i) => el('button', { class: 'btn small', onclick: () => done({ t: 'play', uid: ch.uid, id: i.id }) }, `${i.mine ? 'Deine Intrige' : i.shownBy ? 'Intrige mit Spur zu ' + nameOf(v, i.shownBy) : 'Anonyme Intrige'} (−${i.damage} Ruf, noch ${i.left} s)`));
     }
     box.replaceChildren(el('b', null, ch.kind === 'player' ? 'Wen willst du erpressen?' : 'Welche Intrige soll auffliegen?'), ...opts,
       el('button', { class: 'btn small', onclick: () => { ui.choose = null; drawChoose(); } }, 'Abbrechen'));
@@ -223,7 +226,7 @@ window.SA = window.SA || {};
           priv ? el('span', { class: 'pv' }, m.from === v.you ? `privat an ${nameOf(v, m.to)}` : 'privat an dich') : null,
           el('span', { class: 'from' }, nameOf(v, m.from) + ':'), m.text);
       }));
-      if (ui.tab === 'chat') window.scrollTo(0, document.body.scrollHeight);
+      if (chatVisible()) chatToEnd();
     });
     once('chatTo', v.players.map((p) => [p.id, p.name]), () => {
       const sel = $('chat-to'), cur = sel.value;
@@ -231,7 +234,7 @@ window.SA = window.SA || {};
         ...v.players.filter((p) => p.id !== v.you).map((p) => el('option', { value: p.id }, 'Privat an ' + p.name)));
       sel.value = cur && [...sel.options].some((o) => o.value === cur) ? cur : '';
     });
-    if (ui.tab === 'chat') ui.chatSeen = last;
+    if (chatVisible()) ui.chatSeen = last;
     const unread = v.chat.filter((m) => m.n > ui.chatSeen && m.from !== v.you).length;
     const badge = $('chat-badge');
     badge.textContent = unread;
@@ -248,7 +251,7 @@ window.SA = window.SA || {};
         ui.banner(e.id === v.you ? '👑 Du bist jetzt Präsident!' : `👑 ${nameOf(v, e.id)} ist neuer Präsident!`);
         if (e.id === v.you || e.old === v.you) buzz([100, 80, 300]);
       } else if (e.kind === 'blackmail' && e.target === v.you) {
-        ui.toast(`Jemand hat dich erpresst: −${e.amount} Einfluss!`, true);
+        ui.toast(`Jemand hat dich erpresst: −${e.amount} Punkte!`, true);
         buzz(150);
       } else if (e.kind === 'winner') {
         ui.banner(e.id === v.you ? '🏆 Du hast gewonnen!' : `🏆 ${nameOf(v, e.id)} gewinnt!`);
@@ -261,7 +264,8 @@ window.SA = window.SA || {};
     ui.tab = tab;
     ['spiel', 'karten', 'chat'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
     document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-    if (tab === 'chat' && ui.view) { renderChat(ui.view); window.scrollTo(0, document.body.scrollHeight); } else window.scrollTo(0, 0);
+    if (wide()) return;
+    if (tab === 'chat' && ui.view) { renderChat(ui.view); chatToEnd(); } else window.scrollTo(0, 0);
   };
 
   // Settings menu (host only): sliders with German name, explanation, unit, instant effect
