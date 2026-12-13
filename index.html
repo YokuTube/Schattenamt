@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111418">
 <title>Schattenamt</title>
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <main id="app">
@@ -58,33 +58,28 @@
         <span id="pres-you" class="tag hidden">DU</span>
       </div>
       <div class="bar"><div id="ruf-fill" class="bar-fill"></div><span id="ruf-text" class="bar-text"></span></div>
+      <div id="pres-info" class="pres-info"></div>
     </header>
     <div class="stats">
-      <div><span class="lbl">Punkte</span><b id="st-einfluss">0</b></div>
-      <div><span class="lbl">Deine Amtszeit</span><b id="st-punkte">0:00</b></div>
-      <div><span class="lbl">Karten</span><b id="st-karten">0</b></div>
+      <div><span class="lbl">Dein Geld</span><b id="st-geld">0</b></div>
+      <div><span class="lbl">Deine Amtszeit</span><b id="st-amt">0:00</b></div>
+      <div><span class="lbl">Status</span><b id="st-status">frei</b></div>
     </div>
 
     <div id="tab-spiel" class="tab">
-      <button id="btn-main" class="btn primary big"></button>
-      <button id="btn-leak" class="btn hidden"></button>
-      <p id="faehrte-hint" class="hint hidden">🎭 Falsche Fährte gelegt: Deine nächste Intrige zeigt auf einen anderen Spieler.</p>
-      <h3>Laufende Intrigen</h3>
-      <div id="intrigues" class="intrigues"></div>
-      <p id="no-intrigues" class="hint">Gerade keine. Ruhe vor dem Sturm …</p>
-      <h3>Rangliste (am längsten Präsident)</h3>
-      <ol id="ranking" class="plist"></ol>
-      <h3>Protokoll</h3>
-      <ul id="log" class="log"></ul>
+      <h3>Aufrufe</h3>
+      <div id="calls"></div>
+      <p id="no-calls" class="hint">Gerade läuft nichts. Ruhe vor dem Sturm …</p>
+      <h3 id="actions-title">Deine Möglichkeiten</h3>
+      <div id="actions"></div>
+      <div id="choose" class="card hidden"></div>
     </div>
 
-    <div id="tab-karten" class="tab hidden">
-      <h3>Deine Karten</h3>
-      <div id="hand" class="cards"></div>
-      <p id="hand-empty" class="hint">Du hast keine Karten. Kauf welche im Laden.</p>
-      <div id="choose" class="card hidden"></div>
-      <h3>Laden</h3>
-      <div id="shop" class="cards"></div>
+    <div id="tab-lage" class="tab hidden">
+      <h3>Protokoll</h3>
+      <ul id="log" class="log"></ul>
+      <h3>Rangliste (am längsten Präsident)</h3>
+      <ol id="ranking" class="plist"></ol>
     </div>
 
     <div id="tab-chat" class="tab hidden">
@@ -98,7 +93,7 @@
 
     <nav class="tabs">
       <button data-tab="spiel" class="active">Spiel</button>
-      <button data-tab="karten">Karten</button>
+      <button data-tab="lage">Protokoll</button>
       <button data-tab="chat">Chat <span id="chat-badge" class="badge hidden"></span></button>
       <button id="btn-settings-game" class="hidden">⚙</button>
     </nav>
@@ -122,10 +117,10 @@
 <div id="toast" class="toast hidden"></div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="js/config.js?v=1"></script>
-<script src="js/rules.js?v=1"></script>
-<script src="js/net.js?v=1"></script>
-<script src="js/ui.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/rules.js?v=3"></script>
+<script src="js/net.js?v=3"></script>
+<script src="js/ui.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

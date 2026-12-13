@@ -126,12 +126,29 @@ input, select { width: 100%; margin-top: 4px; padding: 12px; font-size: 17px; bo
     grid-template-areas: "pres pres pres" "stats stats stats" "spiel karten chat"; }
   #pres { grid-area: pres; }
   #screen-game .stats { grid-area: stats; }
-  #tab-spiel { grid-area: spiel; } #tab-karten { grid-area: karten; } #tab-chat { grid-area: chat; }
+  #tab-spiel { grid-area: spiel; } #tab-lage { grid-area: karten; } #tab-chat { grid-area: chat; }
   #screen-game .tab.hidden { display: block !important; }
-  #tab-karten::before { content: "Karten"; display: block; font-size: 22px; font-weight: 700; margin: 18px 0 0; }
+  #tab-lage::before { content: "Lage"; display: block; font-size: 22px; font-weight: 700; margin: 18px 0 0; }
   #tab-chat::before { content: "Chat"; display: block; font-size: 22px; font-weight: 700; margin: 18px 0 8px; }
   #tab-chat { position: sticky; top: 110px; }
   .chat { min-height: 0; height: calc(100vh - 420px); overflow-y: auto; }
   .tabs { left: 16px; right: auto; bottom: 16px; border: 1px solid var(--line); border-radius: 12px; }
   .tabs button[data-tab] { display: none; }
 }
+
+/* calls: conspiracy, mission, speech */
+.pres-info { font-size: 13px; color: var(--dim); margin-top: 6px; min-height: 1em; }
+.call { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; margin: 8px 0; animation: slideIn .4s ease-out; }
+.call.plot { border-color: #8a3328; }
+.call.mission { border-color: #2f5c80; }
+.call.rede { border-color: #9c7a2e; }
+.call-head { display: flex; justify-content: space-between; font-weight: 700; gap: 8px; }
+.call .chance { color: var(--gold); white-space: nowrap; }
+.call .who { font-size: 14px; margin: 3px 0; }
+.call .who b { color: var(--dim); font-weight: 600; }
+.call .mission-text { margin: 4px 0; font-size: 14px; font-style: italic; }
+.call .row .btn, .call > .btn { margin: 6px 0 0; }
+.call.mission .timer > div { background: var(--blue); }
+.call.rede .timer > div { background: var(--gold); }
+.cd { font-weight: 400; opacity: .8; }
+.log .time { color: var(--dim); font-size: 12px; margin-right: 6px; font-variant-numeric: tabular-nums; }

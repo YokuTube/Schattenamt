@@ -49,12 +49,6 @@
     }
     if ($('screen-game').classList.contains('hidden')) { show('game'); ui.showTab(ui.tab); }
     ui.render(v);
-    if (v.winner && app.host) {
-      const mb = $('btn-main');
-      mb.disabled = false;
-      mb.textContent = `🏆 ${v.players.find((p) => p.id === v.winner).name} gewinnt · Neue Runde`;
-      mb.onclick = () => ui.act({ t: 'restart' });
-    }
   }
 
   // ---- host ----
@@ -105,7 +99,7 @@
     game.addPlayer('host', name);
     ui.send = async (cmd) => {
       let r;
-      if (cmd.t === 'restart') { game.started = false; game.start(); } else r = game.apply('host', cmd);
+      r = game.apply('host', cmd);
       broadcast();
       return r;
     };

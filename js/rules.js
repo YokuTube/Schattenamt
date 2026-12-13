@@ -1,6 +1,6 @@
 // Game rules. Runs only on the host ("host computes, guests ask"). No DOM, no network here.
-// Players send commands (plain JSON) through game.apply(playerId, cmd); the host sends each player
-// game.viewFor(playerId), which hides secrets (true intrigue authors, other hands, private chat).
+// Modelled on YoKing (Streamer.bot): one player starts something, everyone else decides to join or not.
+// Players send commands (plain JSON) through game.apply(playerId, cmd); the host sends each player game.viewFor(playerId).
 window.SA = window.SA || {};
 (function (SA) {
   function rng(seed) { // small seeded random (mulberry32)
@@ -14,24 +14,31 @@ window.SA = window.SA || {};
     };
   }
   const clean = (s, max) => String(s == null ? '' : s).replace(/[\u0000-\u001F\u007F-\u009F​-‏‪-‮⁠-⁯﻿]/g, '').trim().slice(0, max);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const list = (names) => names.length <= 1 ? names.join('') : names.slice(0, -1).join(', ') + ' und ' + names[names.length - 1];
+  const minutes = (s) => String(Math.round(s / 6) / 10).replace('.', ',');
 
   class Game {
     constructor(cfg, seed) {
       this.cfg = cfg;
       this.rand = rng(seed || Date.now());
-      this.players = {}; // id -> player
+      this.players = {};
       this.order = [];
       this.started = false;
       this.t = 0; // game seconds
       this.presidentId = null;
       this.ruf = 0;
-      this.intrigues = [];
+      this.reignStart = 0;
+      this.schutzBis = 0;
+      this.plot = null; // running conspiracy (YoKing: !fight, with a join phase)
+      this.call = null; // running presidential call: mission (YoKing: !quest) or speech (YoKing: !aufladen/!jc)
+      this.redeGeladen = false; // speech charged, president may give it (YoKing: !fire)
+      this.missionBereit = 0;
       this.nextId = 1;
-      this.log = []; // public log
+      this.log = [];
       this.chat = [];
-      this.events = []; // for animations: {seq, kind, ...}
+      this.events = [];
       this.seq = 0;
-      this.winner = null;
     }
 
     // ---- players ----
@@ -40,7 +47,7 @@ window.SA = window.SA || {};
       let n = clean(name, 16) || 'Agent';
       const taken = () => Object.values(this.players).some((p) => p.name.toLowerCase() === n.toLowerCase());
       for (let i = 2; taken(); i++) n = (clean(name, 13) || 'Agent') + ' ' + i;
-      const p = { id, name: n, einfluss: this.cfg.startEinfluss, amt: 0, hand: [], faehrte: false, online: true, lastChat: 0 };
+      const p = { id, name: n, geld: 0, amt: 0, verhoerBis: 0, plotBereit: 0, online: true, lastChat: 0 };
       this.players[id] = p;
       this.order.push(id);
       this.say(`${n} ist dem Spiel beigetreten.`);
@@ -48,20 +55,47 @@ window.SA = window.SA || {};
     }
     setOnline(id, on) { if (this.players[id]) this.players[id].online = on; }
     name(id) { return this.players[id] ? this.players[id].name : 'Unbekannt'; }
+    names(ids) { return list(ids.map((id) => this.name(id))); }
 
     // ---- helpers ----
-    say(text) { this.log.push({ t: this.t, text }); if (this.log.length > 60) this.log.shift(); }
+    say(text) { this.log.push({ t: this.t, text }); if (this.log.length > 80) this.log.shift(); }
     emit(ev) { ev.seq = ++this.seq; this.events.push(ev); if (this.events.length > 40) this.events.shift(); }
     pay(p, cost) {
-      if (p.einfluss + 1e-9 < cost) throw new Error(`Zu wenig Punkte (du brauchst ${cost}).`);
-      p.einfluss -= cost;
+      if (p.geld + 1e-9 < cost) throw new Error(`Zu wenig Geld (du brauchst ${cost}).`);
+      p.geld -= cost;
     }
-    coverCost(intr) { return this.cfg.vertuschenKosten + this.cfg.vertuschenProHelfer * intr.helpers.length; }
-    damage(intr) { return this.cfg.intrigeSchaden + this.cfg.helfenSchaden * intr.helpers.length; }
-    findIntrigue(id) {
-      const i = this.intrigues.find((x) => x.id === id);
-      if (!i) throw new Error('Diese Intrige gibt es nicht mehr.');
-      return i;
+    jailed(p) { return p.verhoerBis > this.t; }
+    free(p) { if (this.jailed(p)) throw new Error(`Du sitzt noch ${p.verhoerBis - this.t} s im Verhör.`); }
+    roll(chance) { return this.rand() * 100 < chance; }
+    plotChance() {
+      const c = this.cfg, pl = this.plot;
+      return clamp(c.chanceBasis + c.chanceProMitmacher * (pl.mit.length - 1) - c.chanceProWarner * pl.warn.length, 5, 95);
+    }
+    missionChance() { return Math.min(90, this.cfg.missionChanceBasis + this.cfg.missionChanceProHelfer * this.call.mit.length); }
+    redeZiel() {
+      const others = this.order.filter((id) => id !== this.presidentId).length;
+      return Math.max(1, Math.ceil(others * this.cfg.redeApplaus / 100));
+    }
+
+    crown(id, why) {
+      const old = this.presidentId;
+      this.presidentId = id;
+      this.ruf = this.cfg.rufMax;
+      this.reignStart = this.t;
+      this.schutzBis = 0;
+      this.redeGeladen = false;
+      if (this.call) { this.say('Der Aufruf des alten Präsidenten verfällt.'); this.call = null; }
+      if (why) this.say(why);
+      this.emit({ kind: 'newPresident', id, old });
+    }
+    vacate(why) {
+      this.presidentId = null;
+      this.ruf = 0;
+      this.redeGeladen = false;
+      this.call = null;
+      if (this.plot) { this.say('Die Verschwörung löst sich auf – es gibt niemanden mehr zu stürzen.'); this.plot = null; }
+      this.say(why);
+      this.emit({ kind: 'vacant' });
     }
 
     start() {
@@ -69,54 +103,84 @@ window.SA = window.SA || {};
       if (!this.order.length) throw new Error('Niemand ist im Raum.');
       this.started = true;
       this.t = 0;
-      this.winner = null;
-      this.intrigues = [];
-      this.order.forEach((id) => { const p = this.players[id]; p.einfluss = this.cfg.startEinfluss; p.amt = 0; p.hand = []; p.faehrte = false; });
-      this.presidentId = this.order[Math.floor(this.rand() * this.order.length)];
-      this.ruf = this.cfg.rufMax;
-      this.say(`Die Runde beginnt. ${this.name(this.presidentId)} ist Präsident.`);
-      this.emit({ kind: 'newPresident', id: this.presidentId });
+      this.order.forEach((id) => { Object.assign(this.players[id], { geld: 0, amt: 0, verhoerBis: 0, plotBereit: 0 }); });
+      const first = this.order[Math.floor(this.rand() * this.order.length)];
+      this.crown(first, `Die Runde beginnt. ${this.name(first)} ist Präsident.`);
     }
 
     // ---- one second passes ----
     tick() {
-      if (!this.started || this.winner) return;
+      if (!this.started) return;
       this.t += 1;
       const c = this.cfg;
+      const P = this.players[this.presidentId];
+      if (P) {
+        P.amt += 1;
+        P.geld += c.staatsgeld / 60;
+        if (c.maxAmtszeit > 0 && this.t - this.reignStart >= c.maxAmtszeit * 60) {
+          this.vacate(`Ein ausländischer Geheimdienst hat ${P.name} nach ${c.maxAmtszeit} Minuten im Amt beseitigt! Das Amt ist frei – wer greift zuerst zu?`);
+        }
+      }
       this.order.forEach((id) => {
         const p = this.players[id];
-        const isP = id === this.presidentId;
-        p.einfluss += c.einkommen + (isP ? c.praesiEinkommen : 0);
-        if (isP) p.amt += 1; // seconds in office (ranking)
+        if (p.verhoerBis === this.t) this.say(`${p.name} kommt aus dem Verhör frei.`);
       });
-      // intrigues that strike now, oldest first
-      const due = this.intrigues.filter((i) => i.endsAt <= this.t);
-      this.intrigues = this.intrigues.filter((i) => i.endsAt > this.t);
-      due.forEach((i) => this.strike(i));
+      if (this.plot && this.plot.endsAt <= this.t) this.resolvePlot();
+      if (this.call && this.call.endsAt <= this.t) this.resolveCall();
     }
 
-    strike(intr) {
-      if (intr.target !== this.presidentId) { // president changed meanwhile: intrigue fizzles
-        this.say('Eine Intrige läuft ins Leere – ihr Ziel ist nicht mehr Präsident.');
-        return;
+    resolvePlot() {
+      const pl = this.plot, c = this.cfg;
+      const chance = this.plotChance();
+      this.plot = null;
+      if (pl.target !== this.presidentId) { this.say('Die Verschwörung läuft ins Leere – ihr Ziel ist nicht mehr Präsident.'); return; }
+      const who = this.name(pl.by) + (pl.mit.length > 1 ? ` (mit ${this.names(pl.mit.slice(1))})` : '');
+      const warned = pl.warn.length ? ` Gewarnt hatte: ${this.names(pl.warn)}.` : '';
+      if (this.roll(chance)) {
+        let dmg = 0;
+        const hi = Math.max(c.schadenMax, c.schadenMin);
+        pl.mit.forEach(() => { dmg += c.schadenMin + Math.floor(this.rand() * (hi - c.schadenMin + 1)); });
+        const schutz = this.schutzBis > this.t;
+        if (schutz) dmg = Math.ceil(dmg / 2);
+        const schutzTxt = schutz ? ' (der Personenschutz fing die Hälfte ab)' : '';
+        this.ruf -= dmg;
+        this.emit({ kind: 'ruf', amount: -dmg });
+        const pres = this.name(this.presidentId);
+        if (this.ruf <= 0) {
+          this.crown(pl.by, `Die Verschwörung von ${who} gelingt (${chance} %): −${dmg} Ruf${schutzTxt}. ${pres} ist gestürzt! ${this.name(pl.by)} ist neuer Präsident.${warned}`);
+        } else {
+          this.say(`Die Verschwörung von ${who} gelingt (${chance} %): −${dmg} Ruf für ${pres}${schutzTxt}. Noch ${this.ruf} Ruf.${warned}`);
+        }
+      } else {
+        pl.mit.forEach((id) => { this.players[id].verhoerBis = this.t + c.verhoerDauer; });
+        pl.warn.forEach((id) => { this.players[id].geld += c.warnBelohnung; });
+        this.say(`Die Verschwörung von ${who} fliegt auf (${chance} %)! ${pl.mit.length > 1 ? 'Alle Verschwörer landen' : `${this.name(pl.by)} landet`} ${minutes(c.verhoerDauer)} Min. im Verhör.`
+          + (pl.warn.length ? ` ${this.names(pl.warn)} ${pl.warn.length > 1 ? 'bekommen' : 'bekommt'} je ${c.warnBelohnung} Geld fürs Warnen.` : ''));
+        this.emit({ kind: 'plotFailed', ids: pl.mit.slice() });
       }
-      const dmg = this.damage(intr);
-      this.ruf -= dmg;
-      this.emit({ kind: 'ruf', amount: -dmg });
-      this.say(`Eine Intrige schlägt zu: −${dmg} Ruf für ${this.name(this.presidentId)}.`);
-      this.checkFall(intr.by);
     }
 
-    // Ruf at 0: whoever dealt the last blow becomes president
-    checkFall(by) {
-      if (this.ruf > 0) return;
-      const old = this.presidentId;
-      const real = this.players[by] ? by : null;
-      this.presidentId = real || old;
-      this.ruf = this.cfg.rufMax;
-      if (real && real !== old) {
-        this.say(`${this.name(old)} ist gestürzt! ${this.name(real)} ist neuer Präsident.`);
-        this.emit({ kind: 'newPresident', id: real, old });
+    resolveCall() {
+      const call = this.call, c = this.cfg;
+      this.call = null;
+      if (call.by !== this.presidentId) return;
+      const pres = this.name(call.by);
+      if (call.type === 'mission') {
+        const chance = Math.min(90, c.missionChanceBasis + c.missionChanceProHelfer * call.mit.length);
+        const team = call.mit.length ? `${pres} mit ${this.names(call.mit)}` : `${pres} allein`;
+        if (this.roll(chance)) {
+          this.players[call.by].geld += c.missionGeldPraesi;
+          call.mit.forEach((id) => { this.players[id].geld += c.missionGeldHelfer; });
+          this.say(`Mission erfüllt (${chance} %): ${team} – ${call.text}. Beute: Präsident +${c.missionGeldPraesi} Geld${call.mit.length ? `, Helfer je +${c.missionGeldHelfer}` : ''}.`);
+          this.emit({ kind: 'missionWon' });
+        } else {
+          const loss = Math.max(0, Math.min(c.missionRufVerlust, this.ruf - 1));
+          this.ruf -= loss;
+          if (loss > 0) this.emit({ kind: 'ruf', amount: -loss });
+          this.say(`Mission gescheitert (${chance} %): ${team} – ${call.text}. Blamage für den Präsidenten: −${loss} Ruf.`);
+        }
+      } else if (call.type === 'rede') {
+        this.say(`Die Rede von ${pres} verpufft: nur ${call.mit.length} von ${call.ziel} nötigen Applaudierenden.`);
       }
     }
 
@@ -129,79 +193,147 @@ window.SA = window.SA || {};
       const type = cmd && cmd.t;
       if (type === 'chat') return this.chatMsg(p, cmd);
       if (!this.started) throw new Error('Die Runde hat noch nicht begonnen.');
-      if (this.winner) throw new Error('Die Runde ist vorbei.');
 
-      if (type === 'leak') {
-        if (!c.leakAn) throw new Error('Leaks sind ausgeschaltet.');
-        if (isP) throw new Error('Der Präsident leakt nicht gegen sich selbst.');
-        this.pay(p, c.leakKosten);
-        const dmg = c.leakSchaden;
-        this.ruf -= dmg;
-        this.emit({ kind: 'ruf', amount: -dmg });
-        this.say(`Dokumente geleakt! −${dmg} Ruf für ${this.name(this.presidentId)}.`);
-        this.checkFall(pid);
+      // --- everyone ---
+      if (type === 'seize') { // empty office: first come (YoKing: !fight on an empty throne)
+        if (this.presidentId) throw new Error('Es gibt schon einen Präsidenten.');
+        this.free(p);
+        this.crown(pid, `${p.name} greift nach der Macht und ist neuer Präsident!`);
         return;
       }
-      if (type === 'intrigue') {
-        if (isP) throw new Error('Der Präsident intrigiert nicht gegen sich selbst.');
-        this.pay(p, c.intrigeKosten);
-        let shown = null; // intrigues are anonymous; a false trail points at someone else
-        if (p.faehrte) {
-          const others = this.order.filter((id) => id !== pid && id !== this.presidentId);
-          shown = others.length ? others[Math.floor(this.rand() * others.length)] : null; // nobody to frame: anonymous
-          p.faehrte = false;
+      if (type === 'plot') {
+        if (isP) throw new Error('Der Präsident verschwört sich nicht gegen sich selbst.');
+        if (!this.presidentId) throw new Error('Es gibt gerade keinen Präsidenten.');
+        if (this.plot) throw new Error('Es läuft schon eine Verschwörung – mach dort mit oder warne.');
+        this.free(p);
+        if (p.plotBereit > this.t) throw new Error(`Du musst noch ${p.plotBereit - this.t} s warten.`);
+        p.plotBereit = this.t + c.verschwCooldown;
+        this.plot = { id: this.nextId++, by: pid, target: this.presidentId, mit: [pid], warn: [], endsAt: this.t + c.aufrufDauer, dauer: c.aufrufDauer };
+        this.say(`${p.name} ruft zur Verschwörung gegen ${this.name(this.presidentId)} auf! Wer macht mit, wer warnt den Präsidenten?`);
+        this.emit({ kind: 'plot' });
+        return;
+      }
+      if (type === 'join' || type === 'warn') {
+        const pl = this.plot;
+        if (!pl) throw new Error('Es läuft keine Verschwörung.');
+        if (isP) throw new Error('Der Präsident weiß ja schon Bescheid.');
+        this.free(p);
+        if (pl.mit.includes(pid) || pl.warn.includes(pid)) throw new Error('Du hast dich schon entschieden.');
+        if (type === 'join') {
+          pl.mit.push(pid);
+          this.say(`${p.name} schließt sich der Verschwörung an! (${pl.mit.length} Verschwörer, Chance ${this.plotChance()} %)`);
+        } else {
+          pl.warn.push(pid);
+          this.say(`${p.name} warnt ${this.name(this.presidentId)}! (Chance der Verschwörung jetzt ${this.plotChance()} %)`);
         }
-        const intr = { id: this.nextId++, by: pid, shownBy: shown, target: this.presidentId, helpers: [], endsAt: this.t + c.intrigeDauer, dauer: c.intrigeDauer };
-        this.intrigues.push(intr);
-        this.say(shown ? `Spuren deuten auf ${this.name(shown)}: Eine Intrige gegen ${this.name(this.presidentId)} läuft!` : `Eine anonyme Intrige gegen ${this.name(this.presidentId)} läuft!`);
-        this.emit({ kind: 'intrigue', id: intr.id });
         return;
       }
-      if (type === 'help') {
-        if (isP) throw new Error('Der Präsident kann keine Intrige gegen sich unterstützen.');
-        const intr = this.findIntrigue(cmd.id);
-        if (intr.by === pid) throw new Error('Das ist deine eigene Intrige.');
-        if (intr.helpers.includes(pid)) throw new Error('Du unterstützt diese Intrige schon.');
-        this.pay(p, c.helfenKosten);
-        intr.helpers.push(pid);
-        this.say(`Jemand unterstützt eine Intrige gegen ${this.name(this.presidentId)} (jetzt −${this.damage(intr)} Ruf).`);
-        this.emit({ kind: 'help', id: intr.id });
+      if (type === 'help' || type === 'clap') {
+        const call = this.call;
+        if (!call || (type === 'help') !== (call.type === 'mission')) throw new Error('Dieser Aufruf läuft nicht mehr.');
+        if (isP) throw new Error('Das ist dein eigener Aufruf.');
+        this.free(p);
+        if (call.mit.includes(pid)) throw new Error('Du bist schon dabei.');
+        call.mit.push(pid);
+        if (call.type === 'mission') {
+          this.say(`${p.name} schließt sich der Mission an! (${call.mit.length} Helfer, Chance ${this.missionChance()} %)`);
+        } else if (call.mit.length >= call.ziel) {
+          this.call = null;
+          this.redeGeladen = true;
+          this.say(`${p.name} applaudiert – die Rede von ${this.name(this.presidentId)} ist geladen! Applaus kam von ${this.names(call.mit)}. Der Präsident kann sie jederzeit halten.`);
+          this.emit({ kind: 'redeGeladen' });
+        } else {
+          this.say(`${p.name} applaudiert dem Präsidenten! (${call.mit.length}/${call.ziel})`);
+        }
         return;
       }
-      if (type === 'cover') {
-        if (!isP) throw new Error('Nur der Präsident kann vertuschen.');
-        const intr = this.findIntrigue(cmd.id);
-        this.pay(p, this.coverCost(intr));
-        this.intrigues = this.intrigues.filter((x) => x !== intr);
-        this.say(`${p.name} vertuscht eine Intrige.`);
-        this.emit({ kind: 'cover', id: intr.id });
+      if (type === 'anwalt') {
+        if (!this.jailed(p)) throw new Error('Du sitzt nicht im Verhör.');
+        this.pay(p, c.anwaltKosten);
+        p.verhoerBis = 0;
+        this.say(`${p.name} schickt einen teuren Anwalt und ist frei!`);
         return;
       }
-      if (type === 'dementi') {
-        if (!isP) throw new Error('Nur der Präsident kann dementieren.');
+
+      // --- president only ---
+      if (!isP) throw new Error('Das darf nur der Präsident.');
+      if (type === 'presse') {
+        if (!c.presseAn) throw new Error('Ausgeschaltet.');
         if (this.ruf >= c.rufMax) throw new Error('Dein Ruf ist schon voll.');
-        this.pay(p, c.dementiKosten);
-        const heal = Math.min(c.dementiHeilung, c.rufMax - this.ruf);
+        this.pay(p, c.presseKosten);
+        const heal = Math.min(c.presseRuf, c.rufMax - this.ruf);
         this.ruf += heal;
-        this.say(`${p.name} gibt ein Dementi ab: +${heal} Ruf.`);
+        this.say(`Präsident ${p.name} gibt eine Pressekonferenz: +${heal} Ruf.`);
         this.emit({ kind: 'ruf', amount: heal });
         return;
       }
-      if (type === 'buy') {
-        const card = SA.CARDS[cmd.card];
-        if (!c.kartenAn || !card || !c[card.on]) throw new Error('Diese Karte gibt es gerade nicht.');
-        if (p.hand.length >= c.handMax) throw new Error(`Du hast schon ${c.handMax} Karten.`);
-        this.pay(p, c[card.cost]);
-        p.hand.push({ uid: this.nextId++, card: cmd.card });
-        return { private: `Du kaufst „${card.name}".` };
+      if (type === 'schutz') {
+        if (!c.schutzAn) throw new Error('Ausgeschaltet.');
+        if (this.schutzBis > this.t) throw new Error('Der Personenschutz steht schon.');
+        this.pay(p, c.schutzKosten);
+        this.schutzBis = this.t + c.schutzDauer;
+        this.say(`Präsident ${p.name} ruft den Personenschutz: ${minutes(c.schutzDauer)} Min. nur halber Schaden.`);
+        return;
       }
-      if (type === 'play') {
-        if (!c.kartenAn) throw new Error('Karten sind ausgeschaltet.');
-        const idx = p.hand.findIndex((h) => h.uid === cmd.uid);
-        if (idx < 0) throw new Error('Diese Karte hast du nicht.');
-        const res = SA.CARD_EFFECTS[p.hand[idx].card](this, p, cmd);
-        p.hand.splice(idx, 1);
-        return res;
+      if (type === 'verhoer') {
+        if (!c.verhoerAn) throw new Error('Ausgeschaltet.');
+        const v = this.players[cmd.target];
+        if (!v || v === p) throw new Error('Wähle einen anderen Agenten.');
+        if (this.jailed(v)) throw new Error(`${v.name} sitzt schon im Verhör.`);
+        this.pay(p, c.verhoerKosten);
+        v.verhoerBis = this.t + c.verhoerDauer;
+        let extra = '';
+        if (this.plot) {
+          this.plot.mit = this.plot.mit.filter((id) => id !== v.id);
+          this.plot.warn = this.plot.warn.filter((id) => id !== v.id);
+          if (!this.plot.mit.length) { this.plot = null; extra = ' Die Verschwörung bricht zusammen.'; }
+        }
+        if (this.call) this.call.mit = this.call.mit.filter((id) => id !== v.id);
+        this.say(`Präsident ${p.name} lässt ${v.name} verhören! ${minutes(c.verhoerDauer)} Min. kann ${v.name} nichts tun.${extra}`);
+        this.emit({ kind: 'verhoer', id: v.id });
+        return;
+      }
+      if (type === 'mission') {
+        if (!c.missionAn) throw new Error('Ausgeschaltet.');
+        if (this.call) throw new Error('Es läuft schon ein Aufruf von dir.');
+        if (this.missionBereit > this.t) throw new Error(`Die nächste Mission geht in ${this.missionBereit - this.t} s.`);
+        this.missionBereit = this.t + c.missionCooldown;
+        const text = SA.MISSIONS[Math.floor(this.rand() * SA.MISSIONS.length)];
+        this.call = { type: 'mission', id: this.nextId++, by: pid, text, mit: [], endsAt: this.t + c.aufrufDauer, dauer: c.aufrufDauer };
+        this.say(`Präsident ${p.name} ruft zur Staatsmission: ${text}! Wer hilft mit? Je mehr Helfer, desto besser die Chance.`);
+        this.emit({ kind: 'call' });
+        return;
+      }
+      if (type === 'rede') {
+        if (!c.redeAn) throw new Error('Ausgeschaltet.');
+        if (this.call) throw new Error('Es läuft schon ein Aufruf von dir.');
+        if (this.redeGeladen) throw new Error('Deine Rede ist schon geladen – halte sie.');
+        this.pay(p, c.redeKosten);
+        this.call = { type: 'rede', id: this.nextId++, by: pid, mit: [], ziel: this.redeZiel(), endsAt: this.t + c.aufrufDauer, dauer: c.aufrufDauer };
+        this.say(`Präsident ${p.name} kündigt eine Rede an die Nation an! Ab ${this.call.ziel} Applaudierenden ist sie geladen.`);
+        this.emit({ kind: 'call' });
+        return;
+      }
+      if (type === 'redeHalten') {
+        if (!this.redeGeladen) throw new Error('Deine Rede ist nicht geladen.');
+        this.redeGeladen = false;
+        if (this.plot) {
+          const pl = this.plot;
+          this.plot = null;
+          pl.mit.forEach((id) => { this.players[id].verhoerBis = this.t + c.verhoerDauer; });
+          this.say(`Präsident ${p.name} hält die Rede an die Nation – die Verschwörung von ${this.names(pl.mit)} bricht zusammen, alle landen im Verhör!`);
+          this.emit({ kind: 'plotFailed', ids: pl.mit.slice() });
+        } else {
+          const heal = Math.min(c.redeRuf, c.rufMax - this.ruf);
+          this.ruf += heal;
+          this.say(`Präsident ${p.name} hält eine mitreißende Rede an die Nation: +${heal} Ruf.`);
+          if (heal > 0) this.emit({ kind: 'ruf', amount: heal });
+        }
+        return;
+      }
+      if (type === 'ruecktritt') {
+        this.vacate(`Präsident ${p.name} tritt zurück! Das Amt ist frei – wer greift zuerst zu?`);
+        return;
       }
       throw new Error('Unbekannter Befehl.');
     }
@@ -217,9 +349,10 @@ window.SA = window.SA || {};
       if (this.chat.length > 200) this.chat.shift();
     }
 
-    // ---- what one player may see ----
+    // ---- what one player may see (public like YoKing, except private chat, own money and own cooldown) ----
     viewFor(pid) {
       const me = this.players[pid];
+      const P = this.players[this.presidentId];
       return {
         you: pid,
         started: this.started,
@@ -227,53 +360,25 @@ window.SA = window.SA || {};
         cfg: this.cfg,
         presidentId: this.presidentId,
         ruf: this.ruf,
-        winner: this.winner,
+        presiGeld: P ? Math.floor(P.geld) : 0,
+        amtSeit: P ? this.t - this.reignStart : 0,
+        schutzLeft: Math.max(0, this.schutzBis - this.t),
+        redeGeladen: this.redeGeladen,
+        missionIn: Math.max(0, this.missionBereit - this.t),
         players: this.order.map((id) => {
           const p = this.players[id];
-          return { id, name: p.name, amt: p.amt, online: p.online }; // influence and cards stay secret
+          return { id, name: p.name, amt: p.amt, online: p.online, verhoer: Math.max(0, p.verhoerBis - this.t) };
         }),
-        me: me ? { einfluss: me.einfluss, hand: me.hand, faehrte: me.faehrte } : null,
-        intrigues: this.intrigues.map((i) => ({
-          id: i.id, shownBy: i.shownBy, mine: i.by === pid, helpers: i.helpers.length, helped: i.helpers.includes(pid), left: i.endsAt - this.t, dauer: i.dauer,
-          damage: this.damage(i), coverCost: this.coverCost(i),
-        })),
-        log: this.log.slice(-25),
+        me: me ? { geld: Math.floor(me.geld), verhoer: Math.max(0, me.verhoerBis - this.t), plotIn: Math.max(0, me.plotBereit - this.t) } : null,
+        plot: this.plot ? { id: this.plot.id, by: this.plot.by, mit: this.plot.mit.slice(), warn: this.plot.warn.slice(), left: this.plot.endsAt - this.t, dauer: this.plot.dauer, chance: this.plotChance() } : null,
+        call: this.call ? { id: this.call.id, type: this.call.type, text: this.call.text || '', mit: this.call.mit.slice(), ziel: this.call.ziel || 0,
+          left: this.call.endsAt - this.t, dauer: this.call.dauer, chance: this.call.type === 'mission' ? this.missionChance() : 0 } : null,
+        log: this.log.slice(-30),
         chat: this.chat.filter((m) => !m.to || m.to === pid || m.from === pid).slice(-80),
         events: this.events.slice(-15),
       };
     }
   }
-
-  // Card behaviour. Each returns an optional {private: text} shown only to the player.
-  SA.CARD_EFFECTS = {
-    faehrte(g, p) {
-      if (p.faehrte) throw new Error('Die Falsche Fährte ist schon gelegt.');
-      p.faehrte = true;
-      return { private: 'Fährte gelegt: Deine nächste Intrige zeigt auf einen anderen Spieler.' };
-    },
-    spionage(g, p, cmd) {
-      const intr = g.findIntrigue(cmd.id);
-      g.intrigues = g.intrigues.filter((x) => x !== intr);
-      g.say('Gegenspionage! Eine Intrige ist aufgeflogen.');
-      g.emit({ kind: 'cover', id: intr.id });
-      return { private: 'Du hast die Intrige auffliegen lassen.' };
-    },
-    erpressung(g, p, cmd) {
-      const v = g.players[cmd.target];
-      if (!v || v === p) throw new Error('Wähle einen anderen Spieler.');
-      const amount = Math.floor(v.einfluss * g.cfg.erpressungAnteil / 100);
-      v.einfluss -= amount;
-      p.einfluss += amount;
-      let extra = '';
-      if (v.id === g.presidentId && g.cfg.erpressungRuf > 0) {
-        const dmg = Math.min(g.cfg.erpressungRuf, g.ruf - 1);
-        if (dmg > 0) { g.ruf -= dmg; g.emit({ kind: 'ruf', amount: -dmg }); extra = ` Dokumente geleakt: −${dmg} Ruf.`; }
-      }
-      g.say(`Jemand erpresst ${v.name} und kassiert ${amount} Punkte.${extra}`);
-      g.emit({ kind: 'blackmail', target: v.id, amount });
-      return { private: `Du erpresst ${v.name}: +${amount} Punkte.` };
-    },
-  };
 
   SA.Game = Game;
   SA.clean = clean;
