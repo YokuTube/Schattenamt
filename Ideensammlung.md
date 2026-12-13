@@ -5,6 +5,8 @@ nur ergänzt oder als „verworfen, weil …" markiert. Was entschieden ist, ste
 
 Stand: 13.12.2026
 
+Zum Weiterdenken mit einer anderen KI: `Prompt-Konzept-KI.md` komplett hineinkopieren.
+
 ---
 
 ## 1. Ursprüngliche Notizen (13.12.2026, wörtlich)
@@ -129,7 +131,7 @@ Gut ab etwa 4–5 Spielern. Für Tests zu zweit ginge ein Modus mit offenen Roll
 
 ## 9. Neue Ideen (hier weiter sammeln)
 
-### Gedankenspiel: doch als Twitch-Spiel (13.12.2026)
+### Gedankenspiel: doch als Twitch-Spiel (13.12.2026) – verworfen, weil: „Twitch brauchen wir net“ (Nutzer)
 Problem: Zuschauer hassen externe Webseiten und Flüstern. Wie gehen Absprachen und Verrat nur im Twitch-Chat?
 Grundproblem: Im Chat ist alles öffentlich; nichts Geheimes erreicht einen einzelnen Zuschauer.
 

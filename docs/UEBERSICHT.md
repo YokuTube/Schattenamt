@@ -11,6 +11,7 @@
 | `js/main.js` | Ablauf: Raum erstellen, beitreten, Befehle senden |
 | `tools/bump_version.py` | Vor jedem Hochladen ausführen: erhöht die Spielversion, damit Browser keine alten Dateien mischen |
 | `Ideensammlung.md` | Alle gesammelten Ideen, Notizen, Vergleichsspiele, offene Fragen (nichts löschen, nur ergänzen) |
+| `Prompt-Konzept-KI.md` | Fertiger Prompt, um mit einer anderen KI am Konzept weiterzudenken (bei neuen Erkenntnissen nachziehen) |
 | `docs/KONZEPT.md` | Spielidee, sortierte Notizen, offene Fragen |
 
 Online-Adresse: https://yokutube.github.io/Schattenamt/
