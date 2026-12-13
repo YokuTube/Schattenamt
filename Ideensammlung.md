@@ -129,4 +129,18 @@ Gut ab etwa 4–5 Spielern. Für Tests zu zweit ginge ein Modus mit offenen Roll
 
 ## 9. Neue Ideen (hier weiter sammeln)
 
--
+### Gedankenspiel: doch als Twitch-Spiel (13.12.2026)
+Problem: Zuschauer hassen externe Webseiten und Flüstern. Wie gehen Absprachen und Verrat nur im Twitch-Chat?
+Grundproblem: Im Chat ist alles öffentlich; nichts Geheimes erreicht einen einzelnen Zuschauer.
+
+1. **Verrat öffentlich machen (Pakte):** `!pakt @Name` – beide bestätigen, der Bot führt die Pakte. Wer seinen
+   Paktpartner angreift oder verrät, bekommt einen großen Vorteil, aber ein öffentliches Verräter-Zeichen.
+   Spannung kommt vom Zeitpunkt, nicht vom Geheimnis. Auch: Treueschwur auf den Präsidenten (`!schwur`).
+2. **Halb-geheim per Löschen:** Der Bot (als Mod) liest den Befehl und löscht ihn sofort. Im Chat steht dann nur
+   „Nachricht gelöscht" beim Namen → man sieht **WER** gehandelt hat, aber nicht **WAS** (passt zur Lieblingsidee).
+   Beispiel Mission: alle schreiben `!m helfen` oder `!m sabotage`, alles wird gelöscht, der Bot meldet nur
+   „4 dabei, 1 Sabotage". Haken: Streamer, Mods und manche Chat-Programme (z. B. Chatterino) sehen gelöschte
+   Nachrichten – im Test prüfen. Der Streamer als Mitwisser könnte Teil der Show sein.
+3. **Twitch-Erweiterung (Extension):** Ein Fenster direkt im Stream, jeder Zuschauer sieht dort seine eigene,
+   geheime Ansicht – ohne externe Seite, ohne Flüstern. Aufwendig: eigener Server, Prüfung durch Twitch, auf dem
+   Handy eingeschränkt.
