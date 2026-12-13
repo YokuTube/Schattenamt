@@ -16,3 +16,4 @@
 ## Verlauf
 - 2026-12-13: Projekt angelegt, erster spielbarer Prototyp
 - 2026-12-13: Protokoll anonym, nur noch Punkte, kein Gewinnen, Rangliste nach Amtszeit, PC-Ansicht in Spalten
+- 2026-12-13: Präsident leichter zu stürzen (neue Grundwerte), neue Aktion „Dokumente leaken“

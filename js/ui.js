@@ -107,6 +107,11 @@ window.SA = window.SA || {};
       mb.disabled = me.einfluss < c.intrigeKosten;
       mb.onclick = () => act({ t: 'intrigue' });
     }
+    const lb = $('btn-leak');
+    lb.classList.toggle('hidden', isP || !c.leakAn || !!v.winner);
+    lb.textContent = `Dokumente leaken: sofort −${c.leakSchaden} Ruf · ${c.leakKosten} Punkte`;
+    lb.disabled = me.einfluss < c.leakKosten;
+    lb.onclick = () => act({ t: 'leak' });
     $('faehrte-hint').classList.toggle('hidden', !me.faehrte || isP);
 
     renderIntrigues(v, isP);

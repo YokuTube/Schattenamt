@@ -104,15 +104,19 @@ window.SA = window.SA || {};
       this.ruf -= dmg;
       this.emit({ kind: 'ruf', amount: -dmg });
       this.say(`Eine Intrige schlägt zu: −${dmg} Ruf für ${this.name(this.presidentId)}.`);
-      if (this.ruf <= 0) {
-        const old = this.presidentId;
-        const real = this.players[intr.by] ? intr.by : null;
-        this.presidentId = real || old;
-        this.ruf = this.cfg.rufMax;
-        if (real && real !== old) {
-          this.say(`${this.name(old)} ist gestürzt! ${this.name(real)} ist neuer Präsident.`);
-          this.emit({ kind: 'newPresident', id: real, old });
-        }
+      this.checkFall(intr.by);
+    }
+
+    // Ruf at 0: whoever dealt the last blow becomes president
+    checkFall(by) {
+      if (this.ruf > 0) return;
+      const old = this.presidentId;
+      const real = this.players[by] ? by : null;
+      this.presidentId = real || old;
+      this.ruf = this.cfg.rufMax;
+      if (real && real !== old) {
+        this.say(`${this.name(old)} ist gestürzt! ${this.name(real)} ist neuer Präsident.`);
+        this.emit({ kind: 'newPresident', id: real, old });
       }
     }
 
@@ -127,6 +131,17 @@ window.SA = window.SA || {};
       if (!this.started) throw new Error('Die Runde hat noch nicht begonnen.');
       if (this.winner) throw new Error('Die Runde ist vorbei.');
 
+      if (type === 'leak') {
+        if (!c.leakAn) throw new Error('Leaks sind ausgeschaltet.');
+        if (isP) throw new Error('Der Präsident leakt nicht gegen sich selbst.');
+        this.pay(p, c.leakKosten);
+        const dmg = c.leakSchaden;
+        this.ruf -= dmg;
+        this.emit({ kind: 'ruf', amount: -dmg });
+        this.say(`Dokumente geleakt! −${dmg} Ruf für ${this.name(this.presidentId)}.`);
+        this.checkFall(pid);
+        return;
+      }
       if (type === 'intrigue') {
         if (isP) throw new Error('Der Präsident intrigiert nicht gegen sich selbst.');
         this.pay(p, c.intrigeKosten);

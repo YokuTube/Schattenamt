@@ -30,6 +30,8 @@ Kalter Krieg, Akten, Lecks, Misstrauen. „War er das wirklich?"
   Unterstützer sind anonym, Punkte und Karten der anderen sieht man nicht. Die Falsche Fährte legt eine Spur auf
   einen anderen Spieler.
 - **Jeder für sich,** Verbünden ist möglich (über den privaten Chat).
+- **Dokumente leaken:** Sofort-Angriff, kann nicht vertuscht werden; wer den letzten Ruf wegleakt, wird Präsident.
+  (13.12.2026: zu zweit war der Präsident kaum zu stürzen; neue Grundwerte, Simulation: Amtszeit etwa 1 Minute.)
 
 ## 4. Was noch offen ist
 - Spielname.
