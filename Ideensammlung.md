@@ -146,3 +146,20 @@ Grundproblem: Im Chat ist alles öffentlich; nichts Geheimes erreicht einen einz
 3. **Twitch-Erweiterung (Extension):** Ein Fenster direkt im Stream, jeder Zuschauer sieht dort seine eigene,
    geheime Ansicht – ohne externe Seite, ohne Flüstern. Aufwendig: eigener Server, Prüfung durch Twitch, auf dem
    Handy eingeschränkt.
+
+### Umdenken: Ränkespiel im Mittelalter (22.12.2026)
+Wunsch des Nutzers: Kern ist gut, aber mehr Richtung „Ränkespiel" wie bei Crusader Kings. Darf ein ganz neues Spiel
+sein, Mittelalter ist ihm lieber. Noch nichts entschieden, noch nichts gebaut. Vorschläge von Claude:
+
+**Motor:** Geheimnis finden → jemanden damit in der Hand haben → er muss bei einer Intrige helfen → die Tat ist selbst
+ein neues Geheimnis, das andere finden können.
+**Hofstaat aus Computer-Figuren** (ca. 8, mit Eigenschaft, Wunsch, Geheimnis, Meinung über jeden Spieler): dadurch
+auch zu zweit spielbar, anders als ein Spiel mit verstecktem Maulwurf.
+**Ablauf:** Runde ca. 30 Min., 8–10 Jahreszeiten; jeder wählt je 2 Taten heimlich und gleichzeitig, danach liest die
+Chronik vor, was öffentlich wurde.
+
+- **A) Der sterbende König:** König ist eine Computer-Figur und stirbt irgendwann gegen Ende. Gekrönt wird, wer dann
+  die meisten Stimmen am Hof hat. (Empfehlung)
+- **B) Der König ist ein Spieler:** näher an YoKing/Schattenamt; die anderen sind Vasallen und stürzen ihn.
+- **C) Dynastie:** Figur stirbt, Erbe übernimmt samt Schulden, Feinden und Geheimnissen; läuft über Tage nebenbei.
+- **Weglassen:** Landkarte, Kriege, Armeen, Wirtschaft.
