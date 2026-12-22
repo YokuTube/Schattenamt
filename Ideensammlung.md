@@ -267,3 +267,17 @@ der das Kernprinzip schon gut zeigt.
 - **Quellen:** rulespal.com (Regeln, Abschrift), meeplemountain.com, playerelimination.com, islaythedragon.com
 
 **Daraus wurde ein Konzept-Entwurf:** `Konzept-Hofraenke.md` (22.12.2026).
+
+#### Recherche: The King's Dilemma (Horrible Guild 2019; 22.12.2026, nur Anregung, nicht nachbauen)
+- **Kern:** 3–5 Häuser im Rat des Königs. Je Runde eine Streitfrage mit Ja/Nein; ein Teil der Folgen ist sichtbar, der Rest
+  zeigt sich erst danach oder viel später. Reden, feilschen, dann mit Macht abstimmen.
+- **Abstimmen:** Gewinner geben ihre Macht aus, Verlierer bekommen sie zurück. Wer passt, bekommt Geld und oft Macht.
+- **Abmachungen:** nur bindend, wenn sofort Geld fließt. Alles andere darf gelogen sein.
+- **Verantwortung:** Wer am meisten einsetzt, unterschreibt die Entscheidung; gute und schlechte Folgen kleben an ihm.
+- **Geheime Ziele** je Partie: darum will jeder etwas anderes, Bündnisse wechseln je Frage.
+- **Dauer:** ca. 15 Partien zu je ca. 1 Stunde; Folgen und Häuser bleiben. Fragen sind einmalig (Inhalt verbraucht sich).
+- **Lehre für Hofränke (Vorschlag von Claude, nicht entschieden):** Im Konzept fehlt ein gemeinsamer Anlass zum Streiten.
+  Idee: pro Jahr eine **Ratsfrage**, Hofleute und Spieler stimmen offen ab, König unterschreibt, Folge kommt später. Dafür nur
+  noch eine geheime Karte pro Jahr und Verleumdung streichen. Regel „nur bezahlte Abmachungen binden" übernehmen.
+  Geheimes Ziel je Herrschaft.
+- **Quellen:** horribleguild.com, rulespal.com (Abschrift Regeln + FAQ), justinkuiper.substack.com, parallelpublishing.co.uk
