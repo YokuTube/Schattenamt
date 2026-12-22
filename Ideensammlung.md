@@ -196,3 +196,24 @@ Vorschlag von Claude (noch nicht entschieden):
   (bestochener Diener, Leibwache, Gegengift, gefälschter Brief, alte Gefallen). Intrigen reifen 2–3 Jahreszeiten; beim
   Zuschlagen prüft das Spiel alles, was dagegen bereitliegt, und die Chronik nennt die Ursache.
 - **Nächster Schritt (Vorschlag):** Proberunde im Chat, Claude als Spielleiter, ohne etwas zu bauen.
+
+#### Endloses Gesellschaftsspiel um die Krone (22.12.2026)
+**Wunsch des Nutzers:** quasi endlos wie YoKing, aber als Gesellschaftsspiel (wie Brett-/Kartenspiel), nicht im Stream.
+König hat Besonderes (eigenes Geld, eigene Befehle). Es braucht Anreize, König zu werden, andere zu unterstützen, und
+etwas, das in die nächste Runde hinüberwirkt (Geldversprechen, Rechte Hand). Gut durchdacht, kleiner Vertical Slice,
+der das Kernprinzip schon gut zeigt.
+
+**Entwurf von Claude (nicht entschieden, Zahlen ungetestet), für 4 Häuser:**
+- **Grundregel:** Die Krone verdient mehr als jedes einzelne Haus, aber weniger als alle anderen zusammen
+  (König 6 Gold, andere je 3). Der König muss also teilen, sonst fällt er.
+- **Jahr (ca. 3 Min.):** 1. Einnahmen 2. Hoftag: König verteilt Gold, ernennt Rechte Hand 3. reden, versprechen
+  4. jeder setzt verdeckt Gold: für die Krone oder für den Putsch 5. Aufdecken: nur Summen, keine Namen.
+  Putsch größer → wer dort am meisten gesetzt hat, wird König. Gesetztes Gold ist weg.
+- **Ruhm (ewige Wertung):** König +2 je überstandenem Jahr, Rechte Hand +1.
+- **Siegelbriefe:** „Wenn ich König bin, bekommst du X." Nur einlösbar, solange der Aussteller König ist. Wer
+  Briefe von Ben hat, will Ben auf dem Thron. König kann den Brief brechen → der Betrogene bekommt Groll.
+- **Groll:** Karte, die einmalig +3 gegen genau dieses Haus zählt; bleibt über Jahre.
+- **Anklage:** König darf jährlich einen beschuldigen. Richtig → Kerker, falsch → Groll gegen den König.
+- **Last der Krone:** jedes Jahr am Stück kostet den König 1 Gold mehr (gegen „Rumdümpeln").
+- **Slice:** nur das oben, 2–5 Menschen, leere Plätze füllen Computer-Häuser. Hofleute, Geheimnisse, Gift und
+  Vorkehrungen erst danach.
