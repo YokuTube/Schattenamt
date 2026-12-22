@@ -284,3 +284,16 @@ der das Kernprinzip schon gut zeigt.
 
 **Rückmeldung (22.12.2026):** Hofränke-Entwurf und Ratsfrage gefallen dem Nutzer noch nicht, er denkt weiter nach. Kurzfassung:
 `Grundidee.md`. Vorlagen ausführlich: `vorlagen/INDEX.md`.
+
+#### Spielmechanik: worauf baut es auf? (Nutzerfrage, nach dem Hofränke-Entwurf)
+**Vom Nutzer:** Sein größtes Problem ist, was es spielmechanisch sein soll. Primär ein soziales Spiel, aber auf bekannten
+Mechaniken, das Rad nicht neu erfinden. Fragen: Runden? Aktionspunkte? Aktionen direkt am „Rat"?
+
+**Vorschlag von Claude (nicht entschieden): Der Rat ist das Spielbrett, Boten sind die Aktionspunkte.**
+- Bausteine: Arbeiter einsetzen (Boten zu Personen schicken), Mehrheiten (meiste Einflusssteine = Stimme der Person),
+  Handkarten (Geheimnisse, Intrigen), freies Verhandeln.
+- Runde: reden → reihum 3 Boten einsetzen, **Ort offen, Auftrag verdeckt** (man sieht WER bei WEM, nicht WAS) → Aufträge
+  ausführen → Folgen.
+- Aufträge: Umwerben, Bestechen, Ausspionieren, Bedrohen. Jede Person gibt dem Besucher zusätzlich ihren Amtsvorteil.
+- Intrige = Sammelaufgabe (Gift: Mittel bei der Ärztin, Zugang bei einem Vertrauten, dann zuschlagen).
+- Verworfen als Kern: reine Aktionspunkte (jeder rechnet still), nur verdeckte Karten (man sieht nicht, wer mit wem).

@@ -26,6 +26,8 @@ Stand: 22.12.2026 · **Der Nutzer denkt noch nach. Nichts ist freigegeben, nicht
 
 ## Offen
 
+- **Größtes Problem laut Nutzer: die Spielmechanik.** Bekannte Bausteine nutzen, das Rad nicht neu erfinden. Vorschlag „Boten am
+  Rat“ steht am Ende der `Ideensammlung.md`.
 - Was genau stört am Hofränke-Entwurf?
 - Dürfen Spieler sterben und als Erbe weiterspielen? (Vorschlag, nie bestätigt)
 - Gibt es jedes Jahr eine Ratsfrage? (Vorschlag, nie bestätigt)
