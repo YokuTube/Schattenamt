@@ -235,3 +235,19 @@ der das Kernprinzip schon gut zeigt.
 - Vergifteter Spieler: Erbe übernimmt (Gold und Feindschaften bleiben, Freundschaften halb, Intrigen weg, Blutrache).
 - Slice: 5 Hofleute, 2–4 Spieler, 5 Taten, Gift, Aufstand, Königswahl, Erbe.
 - Aus dem engen Entwurf behalten: König verdient mehr, Versprechen und Groll wirken über Jahre.
+
+#### Recherche: Ränke in Crusader Kings 3 (22.12.2026, nur Anregung, nicht nachbauen)
+- **Intrige (Stand Umbau 2024):** läuft in Phasen; Erfolgschance startet niedrig und wächst je Phase bis zu einer
+  Obergrenze. Bis ca. 5 Helfer mit Rollen heben die Obergrenze oder machen schneller. Jede Phase gibt einen Vorteil:
+  für Helfer ausgeben oder zuschlagen. Man wählt den Zeitpunkt selbst.
+- **Helfer** wollen Gold, Druckmittel, Gefallen oder Land, außer sie sind sehr motiviert.
+- **Entdeckung:** Schonfrist, dann Risiko. Jede Panne warnt das Opfer (Gerücht, Helfer enttarnt); nach 5 ist es aus.
+- **Gegenwehr** hat einen Preis (willkürliche Verhaftungen → unbeliebt).
+- **Druckmittel (Hooks):** Geheimnis zwingt zu etwas. Schwach = einmal, stark = immer wieder mit Pause; stark hält das
+  Opfer auch von Aufständen gegen dich ab. Wird das Geheimnis öffentlich, ist das Druckmittel weg.
+- **Warum die Entwickler umbauten:** alt zu zufällig, Ziel war entweder sicher oder todgeweiht, Helfer gesichtslos.
+- **Mehrspieler:** kaum belastbare Berichte gefunden. Ein Ratgeber (eine Person): ungebremste Mordketten werden zur
+  besten Strategie und Leute hören auf; Absprachen laufen über Discord; Gruppen geben sich Hausregeln. Ungeklärt:
+  ob ein Druckmittel einen menschlichen Spieler zwingen kann.
+- **Quellen:** devtrackers.gg (Dev Diary 157), thegamer.com (Schemes-Guide 30.09.2024), acoup.blog (Rascally Vassals,
+  Teil III), guildorder.com (mp-rule-frameworks, mp-campaign-host-playbook, schemes-and-intrigue).
