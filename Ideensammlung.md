@@ -185,3 +185,14 @@ Vorschlag von Claude (noch nicht entschieden):
 - **Zeit:** 2 Min. Start, 8–10 Jahreszeiten zu je ca. 2,5 Min. (90 s reden und wählen, 60 s Chronik), 3 Min. Krönung
   und wahre Chronik.
 - **Offen:** Können Spieler ausscheiden? Vorschlag: nein, höchstens eine Jahreszeit Kerker mit nur einer Tat.
+
+#### Nachfragen geklärt (22.12.2026, Entwurf von Claude)
+- **Haus:** jeder Spieler hat ein eigenes. **Geheimnisse:** Startgeheimnisse werden ausgelost (wer, was, mit wem,
+  Beweis); alle weiteren entstehen aus echten Taten im Spiel.
+- **Warum zusammentun:** große Intrigen brauchen mehr Einfluss, als einer hat; jeder weiß etwas anderes; gegen den
+  Führenden. Es gewinnt nur einer, aber der neue König ernennt einen Verbündeten zur „Rechten Hand" (2. Platz).
+  Zu zweit nur kurze Zweckbündnisse; Verbündete sind dann vor allem Hofleute.
+- **„Klappt nicht, weil Y vor Wochen …" (Wunsch des Nutzers):** Vorkehrungen liegen verdeckt und warten
+  (bestochener Diener, Leibwache, Gegengift, gefälschter Brief, alte Gefallen). Intrigen reifen 2–3 Jahreszeiten; beim
+  Zuschlagen prüft das Spiel alles, was dagegen bereitliegt, und die Chronik nennt die Ursache.
+- **Nächster Schritt (Vorschlag):** Proberunde im Chat, Claude als Spielleiter, ohne etwas zu bauen.
