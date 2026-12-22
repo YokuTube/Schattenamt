@@ -217,3 +217,21 @@ der das Kernprinzip schon gut zeigt.
 - **Last der Krone:** jedes Jahr am Stück kostet den König 1 Gold mehr (gegen „Rumdümpeln").
 - **Slice:** nur das oben, 2–5 Menschen, leere Plätze füllen Computer-Häuser. Hofleute, Geheimnisse, Gift und
   Vorkehrungen erst danach.
+
+#### Korrektur: Ränkespiel steht vorn (22.12.2026)
+**Vom Nutzer festgelegt:**
+- Der reine Gold-/Putsch-Entwurf ist ihm **zu eng**.
+- Die **Hofleute** bleiben: Man überzeugt, besticht usw. sie, am Ende entscheiden sie die **Königswahl**.
+- **König und andere Spieler** können vergiftet werden.
+- Direkter Angriff auf den König wie bei YoKing ist möglich.
+- **Primärziel ist das Ränkespiel** wie bei Crusader Kings.
+
+**Entwurf von Claude dazu (nicht entschieden):**
+- Endlos in Herrschaften: König (ein Spieler) regiert → stirbt/stürzt → Hofleute wählen → nächste Herrschaft.
+  Erinnerungen, Geheimnisse, Versprechen und Feindschaften bleiben. Erster König ist eine Computer-Figur.
+- Jede Hofperson braucht einen anderen Weg (Geschenk, Gefallen, Amt, Erpressung), je nach Eigenschaft.
+- Ämterversprechen an Hofleute: dasselbe Amt mehreren versprechen geht; nach der Krönung hassen dich die Betrogenen.
+- Gift: langsam und heimlich, braucht Zugang + Mittel + Schweigen. Aufstand: schnell, offen, alle bekennen Farbe.
+- Vergifteter Spieler: Erbe übernimmt (Gold und Feindschaften bleiben, Freundschaften halb, Intrigen weg, Blutrache).
+- Slice: 5 Hofleute, 2–4 Spieler, 5 Taten, Gift, Aufstand, Königswahl, Erbe.
+- Aus dem engen Entwurf behalten: König verdient mehr, Versprechen und Groll wirken über Jahre.
