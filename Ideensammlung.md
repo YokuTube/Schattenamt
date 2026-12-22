@@ -163,3 +163,11 @@ Chronik vor, was öffentlich wurde.
 - **B) Der König ist ein Spieler:** näher an YoKing/Schattenamt; die anderen sind Vasallen und stürzen ihn.
 - **C) Dynastie:** Figur stirbt, Erbe übernimmt samt Schulden, Feinden und Geheimnissen; läuft über Tage nebenbei.
 - **Weglassen:** Landkarte, Kriege, Armeen, Wirtschaft.
+
+**Rückmeldung (22.12.2026):** Nutzer findet A gut, sieht aber noch nicht, wie das emergente Storytelling entsteht.
+Vorschlag von Claude (noch nicht entschieden):
+- Keine vorgeschriebenen Ereignisse. Jede Tat wird gemerkt: Täter, Opfer, Grund, wer davon weiß.
+- Hofleute handeln selbst nach Eigenschaft + Wunsch + Erinnerung (rachsüchtig, feige, fromm, gierig …).
+- Gerüchte wandern und können falsch sein; Schuld lässt sich unterschieben.
+- Chronik nennt immer den Grund („weil …"), aber nur die öffentliche Fassung. Am Rundenende: „Die wahre Chronik".
+- Billiger erster Test: Hof ohne Spieler simulieren und die Chronik lesen. Liest sie sich nicht spannend, Regeln ändern.
