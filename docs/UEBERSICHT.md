@@ -12,7 +12,9 @@
 | `tools/bump_version.py` | Vor jedem Hochladen ausführen: erhöht die Spielversion, damit Browser keine alten Dateien mischen |
 | `Ideensammlung.md` | Alle gesammelten Ideen, Notizen, Vergleichsspiele, offene Fragen (nichts löschen, nur ergänzen) |
 | `Prompt-Konzept-KI.md` | Fertiger Prompt, um mit einer anderen KI am Konzept weiterzudenken (bei neuen Erkenntnissen nachziehen) |
-| `Konzept-Hofraenke.md` | Neues Konzept: Mittelalter-Ränkespiel mit Hofleuten und Königswahl (Entwurf, wartet auf den Nutzer) |
+| `Grundidee.md` | Kurz: was der Nutzer beim neuen Spiel will, seine Urteile, offene Fragen. **Zuerst lesen** |
+| `vorlagen/INDEX.md` | Übersicht der Vorlagen-Spiele mit Vergleich; Einzeldateien nur bei Bedarf öffnen |
+| `Konzept-Hofraenke.md` | Ausführlicher Entwurf Mittelalter-Ränkespiel (gefällt dem Nutzer noch nicht, nicht freigegeben) |
 | `docs/KONZEPT.md` | Spielidee, sortierte Notizen, offene Fragen |
 
 Online-Adresse: https://yokutube.github.io/Schattenamt/

@@ -22,6 +22,9 @@ Feinschliff. Schlag einen Wechsel vor, wenn er sinnvoll ist; wechsle nicht selbs
   ganze Projekt zu durchsuchen kostet unnötig Kontingent.
 - Vor jedem Code liest du `docs/ARCHITEKTUR.md`.
 - Die Idee steht in `docs/KONZEPT.md`, Entscheidungen stehen in `docs/ENTSCHEIDUNGEN.md`.
+- **Neues Konzept (Mittelalter-Ränkespiel):** Lies zuerst nur `Grundidee.md`. Vorlagen-Spiele stehen in `vorlagen/`: Lies nur
+  `vorlagen/INDEX.md` und öffne eine einzelne Datei erst, wenn die Frage sie braucht. Lies nie alle auf Vorrat. Wunsch des Nutzers.
+  Neue Vorlage = neue Datei mit Quellen plus Zeile im INDEX. `Ideensammlung.md` ist lang: gezielt darin suchen, nicht ganz lesen.
 - Alle Ideen, auch halbe und verworfene, sammelst du in `Ideensammlung.md` (nur ergänzen, nichts löschen). Wunsch des Nutzers.
 - Die Doku pflegst du im selben Commit wie die Änderung:
   - Datei oder Ordner neu, umbenannt oder gelöscht → `UEBERSICHT.md`

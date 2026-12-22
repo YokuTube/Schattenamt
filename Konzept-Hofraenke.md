@@ -2,6 +2,8 @@
 
 Stand: 22.12.2026 · Entwurf von Claude nach den Wünschen des Nutzers · noch nichts gebaut, alle Zahlen ungetestet
 
+> **Nicht freigegeben.** Der Nutzer sagt dazu: „gefällt mir alles noch nicht so“. Grund offen, siehe `Grundidee.md`.
+
 ## 1. Das Spiel in drei Sätzen
 
 Jeder Spieler führt ein Adelshaus an einem mittelalterlichen Hof.

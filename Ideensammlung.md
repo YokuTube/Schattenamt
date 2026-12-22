@@ -281,3 +281,6 @@ der das Kernprinzip schon gut zeigt.
   noch eine geheime Karte pro Jahr und Verleumdung streichen. Regel „nur bezahlte Abmachungen binden" übernehmen.
   Geheimes Ziel je Herrschaft.
 - **Quellen:** horribleguild.com, rulespal.com (Abschrift Regeln + FAQ), justinkuiper.substack.com, parallelpublishing.co.uk
+
+**Rückmeldung (22.12.2026):** Hofränke-Entwurf und Ratsfrage gefallen dem Nutzer noch nicht, er denkt weiter nach. Kurzfassung:
+`Grundidee.md`. Vorlagen ausführlich: `vorlagen/INDEX.md`.

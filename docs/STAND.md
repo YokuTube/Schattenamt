@@ -10,7 +10,7 @@
   gebaut. `Prompt-Konzept-KI.md` beschreibt noch die alte Agenten-Richtung.
 
 ## Als Nächstes
-0. Nutzer liest das Hofränke-Konzept und sagt, was passt. Bei Ja: neues Projekt, zuerst nur den Hof simulieren.
+0. Nutzer denkt über die Grundidee nach (`Grundidee.md`). Der Hofränke-Entwurf gefällt ihm noch nicht. Nichts bauen.
 1. Nutzer testet den YoKing-Kern.
 2. Anreiz fürs Präsidentsein festlegen (Ideen liegen vor).
 3. Hinterhältiges / Intrigen planen.
