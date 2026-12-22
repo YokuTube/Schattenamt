@@ -265,3 +265,5 @@ der das Kernprinzip schon gut zeigt.
 - **Kritik:** Stärke = man scheitert aus einem benannten Grund (Charakter); Schwäche = viel Glück, lang, viele
   Ausnahmen, Eigenschaften ändern sich zu selten.
 - **Quellen:** rulespal.com (Regeln, Abschrift), meeplemountain.com, playerelimination.com, islaythedragon.com
+
+**Daraus wurde ein Konzept-Entwurf:** `Konzept-Hofraenke.md` (22.12.2026).

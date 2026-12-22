@@ -6,7 +6,11 @@
   Pressekonferenz, Personenschutz, Verhör, Anwalt, Rücktritt), Protokoll, Rangliste, Chat, Einstellungen.
 - Online: GitHub Pages (Adresse in docs/UEBERSICHT.md). Am PC alles auf einem Bildschirm (3 Spalten), am Handy Reiter.
 
+- **Neue Richtung (22.12.2026):** Mittelalter-Ränkespiel „Hofränke“, Entwurf in `Konzept-Hofraenke.md`. Nicht freigegeben, nichts
+  gebaut. `Prompt-Konzept-KI.md` beschreibt noch die alte Agenten-Richtung.
+
 ## Als Nächstes
+0. Nutzer liest das Hofränke-Konzept und sagt, was passt. Bei Ja: neues Projekt, zuerst nur den Hof simulieren.
 1. Nutzer testet den YoKing-Kern.
 2. Anreiz fürs Präsidentsein festlegen (Ideen liegen vor).
 3. Hinterhältiges / Intrigen planen.
