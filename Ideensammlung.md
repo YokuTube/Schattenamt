@@ -251,3 +251,17 @@ der das Kernprinzip schon gut zeigt.
   ob ein Druckmittel einen menschlichen Spieler zwingen kann.
 - **Quellen:** devtrackers.gg (Dev Diary 157), thegamer.com (Schemes-Guide 30.09.2024), acoup.blog (Rascally Vassals,
   Teil III), guildorder.com (mp-rule-frameworks, mp-campaign-host-playbook, schemes-and-intrigue).
+
+#### Recherche: Crusader Kings – Das Brettspiel (Free League 2019; 22.12.2026, nur Anregung, nicht nachbauen)
+- **Aufbau:** 3–5 Spieler (1–2 mit KI-Regeln), 3 Zeitalter zu je 3 Runden. Je Runde legt jeder 2 Karten verdeckt; beim Aufdecken
+  führt man die Aktion aus, danach passiert zwingend ein Ereignis, oft schlecht für einen selbst.
+- **Eigenschaften-Beutel:** Plättchen von König und Ehepartner. Probe = blind ziehen, grün gelingt, rot scheitert.
+  Zusatzzüge kosten Gold. Manche Eigenschaften drehen sich je nach Tat (bei Intrigen: Ehrlich/Hinterlistig).
+- **Intrigen:** Kriegsgrund fälschen, Unruhe stiften, Mord, Berater abwerben, Scheidung, Umsturz. Mord am König braucht
+  3 Erfolge, an anderen 1. Scheitert fast jede Intrige gegen einen Spieler, bekommt der einen Kriegsgrund.
+- **Tod:** Erbe übernimmt; ohne Erben Krise: nur halbes Gold und halbe Gebiete, neuer Zufallsherrscher.
+- **Zwischen Spielern:** fast alles handelbar; Heirat schafft einen Pakt; Paktbruch gibt dem anderen einen Kriegsgrund.
+- **Fehlt dort:** Hofleute zum Überzeugen, Geheimnisse/Erpressung, Königswahl, Regel zum unbekannten Täter.
+- **Kritik:** Stärke = man scheitert aus einem benannten Grund (Charakter); Schwäche = viel Glück, lang, viele
+  Ausnahmen, Eigenschaften ändern sich zu selten.
+- **Quellen:** rulespal.com (Regeln, Abschrift), meeplemountain.com, playerelimination.com, islaythedragon.com
