@@ -171,3 +171,17 @@ Vorschlag von Claude (noch nicht entschieden):
 - Gerüchte wandern und können falsch sein; Schuld lässt sich unterschieben.
 - Chronik nennt immer den Grund („weil …"), aber nur die öffentliche Fassung. Am Rundenende: „Die wahre Chronik".
 - Billiger erster Test: Hof ohne Spieler simulieren und die Chronik lesen. Liest sie sich nicht spannend, Regeln ändern.
+
+#### Durchgang „Der sterbende König" (22.12.2026, Entwurf von Claude, noch nicht entschieden)
+- **Ziel:** Beim Tod des Königs die meisten der 8 Stimmen am Hof haben. Er stirbt nach Jahreszeit 8, 9 oder 10.
+- **Spieler:** 2–5, jeder Oberhaupt eines Adelshauses mit eigenem Geheimnis. Besitz: Gold und Geheimnisse.
+- **Je Jahreszeit 2 von 6 Taten, heimlich und gleichzeitig:** umwerben, ausspionieren, erpressen, Gerücht streuen,
+  Intrige anzetteln, Spuren verwischen.
+- **Zwischen Spielern:** private Gespräche (andere sehen wer, nicht was), Geheimnisse tauschen (Spiel zeigt, ob
+  geprüft oder nur behauptet), gemeinsame Intrigen, Pakt mit Pfand (eigenes Geheimnis als Sicherheit), bloßstellen.
+- **Hof (Amt fest, Eigenschaft/Wunsch/Geheimnis je Runde neu gemischt):** Königin (Verbannung), Marschall
+  (Verhaftung), Bischof (freisprechen/ächten), Schatzmeister (Gold), Kanzler (Briefe fälschen), Kammerfrau (weiß, wer
+  sich traf), Leibarzt (Gift, kennt Zustand des Königs), Hofnarr (Gerüchte).
+- **Zeit:** 2 Min. Start, 8–10 Jahreszeiten zu je ca. 2,5 Min. (90 s reden und wählen, 60 s Chronik), 3 Min. Krönung
+  und wahre Chronik.
+- **Offen:** Können Spieler ausscheiden? Vorschlag: nein, höchstens eine Jahreszeit Kerker mit nur einer Tat.
